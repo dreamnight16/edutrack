@@ -11,6 +11,22 @@ const CATEGORY_LABELS: Record<TrackCard['category'], string> = {
 
 // Keep the local search useful for natural-language questions without pretending
 // that a model or remote search ran.
+const COST_LABELS: Record<ResourceEntry['cost'], string> = {
+  free: '免费',
+  paid: '付费',
+  freemium: '部分免费',
+};
+
+const RESOURCE_TYPE_LABELS: Record<ResourceEntry['type'], string> = {
+  book: '书籍',
+  course: '课程',
+  tool: '工具',
+  community: '社区',
+  official: '官方',
+  article: '文章',
+  video: '视频',
+};
+
 const SEARCH_HINTS = [
   '升学', '竞赛', '信息学', '算法', '编程', '强基', '综合评价', '综评',
   '高考', '基础学科', '面试', '志愿', '资源', '时间线', '出国', '艺考',
@@ -66,7 +82,14 @@ export function matchResources(query: string, resources: ResourceEntry[]): Resou
     .map((resource) => ({
       resource,
       score: scoreText(
-        [resource.name, resource.description, ...resource.tags, ...resource.tracks]
+        [
+          resource.name,
+          resource.description,
+          COST_LABELS[resource.cost],
+          RESOURCE_TYPE_LABELS[resource.type],
+          ...resource.tags,
+          ...resource.tracks,
+        ]
           .join(' ')
           .toLowerCase(),
         terms,

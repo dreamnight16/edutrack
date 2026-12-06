@@ -18,6 +18,8 @@
 
 世界線做的事很簡單：**把全國同齡人真實在走的升學賽道展示出來**——每條賽道有什麼關鍵節點、適合誰、不適合誰、需要什麼資源。不替你判斷，只幫你看到全貌。
 
+快速查找頁直接使用內建的賽道與資源資料做本地關鍵詞比對，不需要 AI 模型、API Key 或網路。
+
 ---
 
 ## 賽道
@@ -32,6 +34,11 @@
 
 ---
 
+## 執行前提
+
+- [Node.js](https://nodejs.org/) 18.17 或更新版本（建議 20.x LTS）
+- npm（隨 Node.js 安裝）
+
 ## 快速開始
 
 ```bash
@@ -39,6 +46,21 @@ git clone https://github.com/dreamnight16/edutrack.git
 cd edutrack
 npm install
 npm run dev
+```
+
+在瀏覽器開啟 [http://localhost:3000](http://localhost:3000)。
+
+## 生產建置
+
+```bash
+npm run build
+npm run start
+```
+
+## 測試
+
+```bash
+npm test
 ```
 
 ---

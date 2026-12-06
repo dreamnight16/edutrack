@@ -5,7 +5,7 @@
  */
 export const SITE = {
   /** Mirrors the "version" field in package.json. */
-  dataVersion: '0.1.0',
+  dataVersion: '0.2.0',
   name: '世界线',
   latinName: 'WORLDLINE',
 } as const;

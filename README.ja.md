@@ -18,6 +18,8 @@
 
 世界線がやることはシンプルです。**全国の同世代が実際に進んでいる進学レーンを可視化する**——それぞれのレーンにどんな重要なマイルストーンがあり、誰に向いていて、誰に向いておらず、どんなリソースが必要かを示します。判断は代わりにせず、全体像を見せます。
 
+クイック検索ページは同梱の進学レーンとリソースのデータを使ったローカルなキーワード照合で、AI モデル、API キー、ネットワークを必要としません。
+
 ---
 
 ## 進学レーン
@@ -32,6 +34,11 @@
 
 ---
 
+## 動作環境
+
+- [Node.js](https://nodejs.org/) 18.17 以上（20.x LTS 推奨）
+- npm（Node.js に同梱）
+
 ## クイックスタート
 
 ```bash
@@ -39,6 +46,21 @@ git clone https://github.com/dreamnight16/edutrack.git
 cd edutrack
 npm install
 npm run dev
+```
+
+ブラウザで [http://localhost:3000](http://localhost:3000) を開きます。
+
+## 本番ビルド
+
+```bash
+npm run build
+npm run start
+```
+
+## テスト
+
+```bash
+npm test
 ```
 
 ---

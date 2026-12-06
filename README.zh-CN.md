@@ -34,6 +34,11 @@
 
 ---
 
+## 运行前提
+
+- [Node.js](https://nodejs.org/) 18.17 或更高版本（推荐 20.x LTS）
+- npm（随 Node.js 安装）
+
 ## 快速开始
 
 ```bash
@@ -41,6 +46,21 @@ git clone https://github.com/dreamnight16/edutrack.git
 cd edutrack
 npm install
 npm run dev
+```
+
+在浏览器打开 [http://localhost:3000](http://localhost:3000)。
+
+## 生产构建
+
+```bash
+npm run build
+npm run start
+```
+
+## 测试
+
+```bash
+npm test
 ```
 
 ---
