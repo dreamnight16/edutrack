@@ -32,4 +32,13 @@ describe('tracks lib', () => {
     const all = getTracksByCategory('all');
     expect(all.length).toBeGreaterThanOrEqual(3);
   });
+
+  it('strong-base-plan overview states the current 39 universities', async () => {
+    const { getTrackById } = await import('./tracks');
+    const track = getTrackById('strong-base-plan');
+    expect(track).toBeDefined();
+    expect(track!.overview).toContain('39所双一流高校');
+    expect(track!.overview).not.toContain('36所');
+    expect(track!.overview).not.toContain('双一流A类');
+  });
 });
