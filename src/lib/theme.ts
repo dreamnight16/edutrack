@@ -1,36 +1,31 @@
 import type { ResourceCost, ResourceType, TrackCategory } from '@/types';
 
-/** The eight DNDL brand colours. Values live in tokens.css — never re-declare them. */
-export type BrandColor =
-  | 'teal'
-  | 'cyan'
-  | 'emerald'
-  | 'violet'
-  | 'amber'
-  | 'orange'
-  | 'steel'
-  | 'crimson';
+/**
+ * Accent roles only. The actual colour values stay in the vendored DNDL
+ * stylesheet; this file never re-declares a brand hex.
+ */
+export type CategoryTone = 'blue' | 'mint' | 'coral' | 'slate' | 'acid';
 
 export interface CategoryMeta {
   id: TrackCategory;
   label: string;
   latin: string;
-  color: BrandColor;
+  tone: CategoryTone;
 }
 
 /**
- * One colour per category, drawn from the fixed DNDL palette:
- * violet = exploration, cyan = information, orange = activity,
- * emerald = positive/functional, steel = neutral, amber = supporting emphasis.
- * Teal stays the product accent; crimson is reserved for risk states.
+ * Tones mark the category, they do not fill the page. Blue is the primary
+ * (competition), mint reads as an admission path, coral marks art, slate marks
+ * overseas, acid marks vocational. Every label also carries its Chinese name,
+ * so meaning never depends on colour.
  */
 export const CATEGORY_META: Record<TrackCategory, CategoryMeta> = {
-  competition: { id: 'competition', label: '竞赛', latin: 'COMPETITION', color: 'violet' },
-  enrollment: { id: 'enrollment', label: '升学', latin: 'ADMISSION', color: 'cyan' },
-  art: { id: 'art', label: '艺考', latin: 'ART', color: 'orange' },
-  sport: { id: 'sport', label: '体育', latin: 'SPORT', color: 'emerald' },
-  overseas: { id: 'overseas', label: '出国', latin: 'OVERSEAS', color: 'steel' },
-  vocational: { id: 'vocational', label: '职教', latin: 'VOCATIONAL', color: 'amber' },
+  competition: { id: 'competition', label: '竞赛', latin: 'COMPETITION', tone: 'blue' },
+  enrollment: { id: 'enrollment', label: '升学', latin: 'ADMISSION', tone: 'mint' },
+  art: { id: 'art', label: '艺考', latin: 'ART', tone: 'coral' },
+  sport: { id: 'sport', label: '体育', latin: 'SPORT', tone: 'mint' },
+  overseas: { id: 'overseas', label: '出国', latin: 'OVERSEAS', tone: 'slate' },
+  vocational: { id: 'vocational', label: '职教', latin: 'VOCATIONAL', tone: 'acid' },
 };
 
 export const CATEGORY_ORDER: TrackCategory[] = [
@@ -46,31 +41,15 @@ const FALLBACK: CategoryMeta = {
   id: 'enrollment',
   label: '未分类',
   latin: 'UNCATEGORISED',
-  color: 'steel',
+  tone: 'slate',
 };
 
 export function categoryMeta(category: TrackCategory): CategoryMeta {
   return CATEGORY_META[category] ?? FALLBACK;
 }
 
-/**
- * Class name for a solid brand colour field.
- * Written out as a literal per colour (rather than composed at runtime) so the
- * Tailwind content scanner can see every class it has to emit.
- */
-const FIELD_CLASS: Record<BrandColor, string> = {
-  teal: 'wl-field wl-field--teal',
-  cyan: 'wl-field wl-field--cyan',
-  emerald: 'wl-field wl-field--emerald',
-  violet: 'wl-field wl-field--violet',
-  amber: 'wl-field wl-field--amber',
-  orange: 'wl-field wl-field--orange',
-  steel: 'wl-field wl-field--steel',
-  crimson: 'wl-field wl-field--crimson',
-};
-
-export function fieldClass(color: BrandColor): string {
-  return FIELD_CLASS[color] ?? FIELD_CLASS.steel;
+export function toneClass(tone: CategoryTone): string {
+  return `ed-tone--${tone}`;
 }
 
 export const RESOURCE_TYPE_LABELS: Record<ResourceType, string> = {

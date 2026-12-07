@@ -1,87 +1,129 @@
 **语言 / Language:** [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
-# 世界线（Worldline）— 看见同龄人的路
+# 世界线（Worldline）— 三条已收录的升学路
 
-> 高中生信息破壁 · 看见同龄人的升学赛道
+世界线展示中国高中生实际在走的三条升学路径：信息学竞赛、强基计划和综合评价招生。每条路给出时间线、资源清单和适合/不适合的条件。站内所有数字都由仓库里的五个 JSON 文件计算得出，运行时不抓取任何数据。
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-14.2-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4)](https://tailwindcss.com/)
+[![DNDL](https://img.shields.io/badge/DNDL-2.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
+[![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18)](https://vitest.dev/)
 
----
+![世界线首页，1440×900](docs/screenshots/home-1440.png)
 
-## 这是什么
+*首页生产构建，1440×900，2026-12-07 由本仓库代码构建并截图。*
 
-高考不是唯一的出路——竞赛保送、强基计划、综合评价、艺考、体育单招、出国留学、高职单招……每条路都有不同的时间节点、资源需求和风险回报。
+## 已经实现的部分
 
-小红书和知乎上充斥着"逆袭"叙事，但沉默的大多数怎么走的路你根本看不到。
+- 三条赛道：信息学竞赛（竞赛）、强基计划（招生）、综合评价招生（招生）。
+- 八条资源，带类型、费用、链接和所属赛道。
+- 十一个时间线节点，覆盖六个年级时段，可按年级筛选。
+- 对比页把三条赛道放在同一组字段上；结构化院校记录为 0、专业字段为 0，因为数据里确实没有这两类内容。
+- 快速查找页在浏览器内用关键词匹配内置的赛道和资源文本。不需要模型、API Key，也不发网络请求。
+- 404 页，以及搜索无结果时的空态。
 
-世界线做的事很简单：**把全国同龄人真实在走的升学赛道展示出来**——每条赛道有什么关键节点、适合谁、不适合谁、需要什么资源。不替你判断，只帮你看到全貌。
+## 数据规模与边界
 
-快速查找页直接使用内置赛道和资源数据进行本地关键词匹配，不需要 AI 模型、API Key 或网络。
+| 赛道 | 类型 | 关键节点 | 资源 | 数据覆盖 |
+|---|---|---|---|---|
+| 信息学竞赛 | 竞赛 | 6 | 3 | CSP-J/S 到 NOI，含训练与省份差异说明 |
+| 强基计划 | 招生 | 6 | 2 | 政策概述与报考时间线 |
+| 综合评价招生 | 招生 | 4 | 2 | 院校示例与报考时间线 |
 
----
+资源库中免费 6 条、部分免费 2 条、付费 0 条；按类型是官方 3 条、工具 2 条、文章 1 条、社区 1 条、课程 1 条。
 
-## 赛道
+强基概述里写着“由39所双一流高校招生”。这句话来自源 JSON 文本，仓库里没有这 39 所的名单，也没有单校数据。对比页把这个缺口显示为 0，不补造院校或专业字段。
 
-| 赛道 | 类型 | 说明 |
-|------|------|------|
-| 信息学竞赛 | 竞赛 | CSP-J/S → NOIP → 省选 → NOI → 国家集训队 |
-| 强基计划 | 招生 | 39 所双一流高校的基础学科拔尖招生 |
-| 综合评价 | 招生 | 高考成绩 + 校测 + 学考的综合录取方式 |
+## 页面与状态
 
-> 更多赛道持续添加中。
+![对比页，1440×900](docs/screenshots/compare-1440.png)
 
----
+*对比页：三条赛道使用同一组字段，展示起点、终点、节点数量和资源成本。*
 
-## 运行前提
+![强基计划详情页，1440×900](docs/screenshots/track-strong-base-1440.png)
 
-- [Node.js](https://nodejs.org/) 18.17 或更高版本（推荐 20.x LTS）
-- npm（随 Node.js 安装）
+*赛道详情：背景、六个关键节点、适合与不适合的条件、两条资源、四个共享时间线节点。*
 
-## 快速开始
+| 移动端：资源无匹配 | 移动端：404 |
+| --- | --- |
+| ![资源空态，390×844](docs/screenshots/resources-empty-390.png) | ![404 页，390×844](docs/screenshots/not-found-390.png) |
 
-```bash
-git clone https://github.com/dreamnight16/edutrack.git
-cd edutrack
-npm install
-npm run dev
-```
+更多截图：[移动端首页](docs/screenshots/home-390.png)、[资源库](docs/screenshots/resources-1440.png)、[时间线](docs/screenshots/timeline-1440.png)、[时间线抽屉](docs/screenshots/drawer-1440.png)、[移动端对比](docs/screenshots/compare-390.png)。
 
-在浏览器打开 [http://localhost:3000](http://localhost:3000)。
+## 设计
 
-## 生产构建
+界面使用 DNDL 2.0（DreamNight Design Language）。上游文件按字节放在 public/vendor/dndl 下，VERSION 固定实现版本 2.0.0、上游修订 72b8eb4。产品 CSS 只消费 token，不就地改 token 数值。
 
-```bash
-npm run build
-npm run start
-```
+页面的对象模型记录在 [docs/dndl-object-map.md](docs/dndl-object-map.md)：Track、ResourceEntry、GlobalTimelineNode、Query、Comparison，以及它们的属性、关系、动作和空间规则。
 
-## 测试
-
-```bash
-npm test
-```
-
----
+弱化文字 #696373 在页面底色上的对比度是 4.81:1，在卡片上是 5.46:1（sRGB 公式）。分类色由色块或卡片边线承担，不再用 9px 彩色小字承担分类信息。时间线抽屉可用键盘操作：Enter 打开，焦点进入标题；Esc 关闭并把焦点还给触发行。
 
 ## 技术栈
 
-| 技术 | 用途 |
-|------|------|
-| Next.js 14 | 全栈框架 |
-| TypeScript | 类型安全 |
-| Tailwind CSS | 样式 |
-| Vitest | 测试 |
+| 层 | 实现 |
+|---|---|
+| 框架 | Next.js 14.2.35（App Router） |
+| 界面 | React 18、TypeScript 5.5、Tailwind CSS 3.4、lucide-react 0.400 |
+| 测试 | Vitest 1.6 |
+| 数据 | src/data 下的静态 JSON；无数据库、API 或运行时抓取 |
+| 设计 | 仓库内固定的 DNDL 2.0 CSS/JS 与 tokens |
 
----
+## 本地运行
+
+要求 Node.js 18.17 或更高版本，以及 npm。
+
+    git clone https://github.com/dreamnight16/edutrack.git
+    cd edutrack
+    npm install
+    npm run dev
+
+浏览器打开 http://localhost:3000。
+
+生产构建：
+
+    npm run build
+    npm run start
+
+检查：
+
+    npm test
+    npm run typecheck
+
+## 验证结果
+
+2026-12-07 在本地 Windows 工作副本上执行。以下是本地结果，不是 CI 或部署结果。
+
+| 检查 | 命令 | 结果 |
+|---|---|---|
+| 单元测试 | npm test | 4 个文件、32 个测试通过，退出码 0 |
+| 类型检查 | npm run typecheck | 退出码 0 |
+| 生产构建 | npm run build | 生成 9 个页面，退出码 0 |
+| 1440 与 390 布局 | Playwright + Edge，生产服务器 | 7 条路由 × 2 个宽度，14 次检查的文档宽度都等于视口宽度，无横向溢出 |
+| 控制台 | Playwright | 被检查路由无 console error、无失败响应 |
+| 键盘抽屉 | Playwright | Enter 打开对话框，焦点进入标题；Esc 关闭，焦点回到时间线行 |
+
+## 限制
+
+- 数据是静态的。新增赛道或资源要改 JSON 再重新构建；没有后台或采集管线。
+- 目前只有三条赛道。艺考、体育、出国、职教没有数据，筛选后显示空态。
+- “39 所双一流高校”不是结构化名单；没有院校记录和专业字段可查。
+- 界面只有简体中文。其他语言的 README 描述同一套软件，不改变界面语言。
+- 截图使用无头 Chromium（Edge），尺寸 1440×900 与 390×844；未测试 Safari、Firefox 和真机。
+- 未做部署、统计、用户测试或压力测试。
+
+## 项目结构
+
+    src/app/                 路由：/、/compare、/resources、/timeline、/tracks/[id]、/ask、not-found
+    src/components/          layout、home、resources、timeline、track、ask、shared
+    src/data/                三个赛道文件、资源索引、时间线索引
+    src/lib/                 数据加载、赛道视图合并、查找、主题
+    public/vendor/dndl/      固定版本的 DNDL 2.0 CSS、JS、tokens、字体、VERSION
+    docs/                    对象表与截图
+    docs/screenshots/        本 README 使用的生产构建截图
 
 ## 相关项目
 
 - [歧点（Divergence）](https://github.com/dreamnight16/career-compass) — 大学生职业规划
-- [Maven](https://github.com/dreamnight16/maven) — 共享核心库
-
----
 
 ## License
 

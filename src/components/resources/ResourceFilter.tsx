@@ -39,59 +39,45 @@ export function ResourceFilter({
   ];
 
   return (
-    <div className="space-y-5">
-      <div>
-        <span className="wl-kicker wl-secondary" id="filter-type-label">
+    <div className="ed-filter">
+      <div className="ed-filter__group">
+        <p className="d-label" id="filter-type-label">
           资源类型
-        </span>
-        <div
-          className="wl-segbar wl-segbar--stack"
-          role="group"
-          aria-labelledby="filter-type-label"
-          style={{ marginTop: '0.5rem' }}
-        >
+        </p>
+        <div className="ed-filter__options" role="group" aria-labelledby="filter-type-label">
           {types.map((option) => (
             <button
               key={option.id}
               type="button"
-              className="wl-seg dn-focus"
+              className={'d-chip ed-filter__chip' + (type === option.id ? ' on' : '')}
               aria-pressed={type === option.id}
               onClick={() => onTypeChange(option.id)}
             >
               <span>{option.label}</span>
-              <span className="wl-seg__count">{typeCounts[option.id] ?? 0}</span>
+              <span className="ed-filter__count">{typeCounts[option.id] ?? 0}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <div>
-        <span className="wl-kicker wl-secondary" id="filter-cost-label">
+      <div className="ed-filter__group">
+        <p className="d-label" id="filter-cost-label">
           费用
-        </span>
-        <div
-          className="wl-segbar wl-segbar--stack"
-          role="group"
-          aria-labelledby="filter-cost-label"
-          style={{ marginTop: '0.5rem' }}
-        >
+        </p>
+        <div className="ed-filter__options" role="group" aria-labelledby="filter-cost-label">
           {costs.map((option) => (
             <button
               key={option.id}
               type="button"
-              className="wl-seg dn-focus"
+              className={'d-chip ed-filter__chip' + (cost === option.id ? ' on' : '')}
               aria-pressed={cost === option.id}
               onClick={() => onCostChange(option.id)}
             >
               <span>
-                {option.mark ? (
-                  <span className="wl-mark" aria-hidden="true">
-                    {option.mark}{' '}
-                  </span>
-                ) : null}
+                {option.mark ? <span className="ed-mark" aria-hidden="true">{option.mark} </span> : null}
                 {option.label}
               </span>
-              <span className="wl-seg__count">{costCounts[option.id] ?? 0}</span>
+              <span className="ed-filter__count">{costCounts[option.id] ?? 0}</span>
             </button>
           ))}
         </div>

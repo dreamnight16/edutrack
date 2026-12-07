@@ -36,45 +36,41 @@ export default function TimelinePage() {
         kicker="TIMELINE · 横向对齐的三年"
         title="时间线"
         lead="同一段时间里，不同赛道各自要做什么。按年级切开，看清哪些节点会撞在一起。"
-        color="cyan"
+        tone="blue"
+        plate="PLATE 04"
         facts={[
           { label: '节点', value: String(allNodes.length) },
-          { label: '覆盖年级', value: `${coveredGrades} / ${getGrades().length}` },
+          { label: '覆盖年级', value: coveredGrades + ' / ' + getGrades().length },
           { label: '关联赛道', value: String(trackCount) },
         ]}
       />
 
-      <section className="wl-band" aria-labelledby="timeline-heading">
-        <div className="wl-pad">
-          <h2 id="timeline-heading" className="wl-kicker wl-secondary">
-            按年级筛选
+      <section className="ed-band ed-timeline-page" aria-labelledby="timeline-heading">
+        <div className="ed-timeline-page__bar">
+          <h2 id="timeline-heading" className="d-kicker">
+            FILTER · 按年级筛选
           </h2>
-        </div>
-
-        <div style={{ marginTop: '1rem' }}>
           <GradeSelector selected={grade} onSelect={setGrade} counts={counts} />
         </div>
 
-        <div style={{ marginTop: '1.5rem' }}>
-          {filtered.length === 0 ? (
-            <EmptyState
-              kicker="EMPTY"
-              title="这个阶段还没有节点"
-              description="时间线按年级逐段整理，目前只覆盖了其中的一部分。切回「全部」可以看到已经收录的节点。"
-              action={
-                <button type="button" className="wl-btn dn-focus" onClick={() => setGrade('all')}>
-                  查看全部节点 <span aria-hidden="true">→</span>
-                </button>
-              }
-            />
-          ) : (
-            <TimelineList nodes={filtered} />
-          )}
-        </div>
+        {filtered.length === 0 ? (
+          <EmptyState
+            kicker="EMPTY"
+            title="这个阶段还没有节点"
+            description="时间线按年级逐段整理，目前只覆盖了其中的一部分。切回「全部」可以看到已经收录的节点。"
+            action={
+              <button type="button" className="d-btn soft" onClick={() => setGrade('all')}>
+                查看全部节点 <span aria-hidden="true">→</span>
+              </button>
+            }
+          />
+        ) : (
+          <TimelineList nodes={filtered} />
+        )}
       </section>
 
       <DataNote
-        detail={`本页共 ${allNodes.length} 个节点，来自 src/data/timeline/index.json；节点上的赛道标签来自各节点的 tracks 字段。`}
+        detail={'本页共 ' + allNodes.length + ' 个节点，来自 src/data/timeline/index.json；节点上的赛道标签来自各节点的 tracks 字段。'}
       />
     </>
   );

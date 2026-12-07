@@ -6,17 +6,12 @@ interface TagBadgeProps {
   markLabel?: string;
 }
 
-/**
- * A square, hairline-bounded label. Inside a colour field it inherits
- * --dn-text-on-color; on canvas/surface it uses the secondary text token.
- */
+/** A small label that sits on paper, not on a colour field. */
 export function TagBadge({ label, mark, markLabel }: TagBadgeProps) {
   return (
-    <span className="wl-chip">
+    <span className="d-chip ed-tag">
       {mark ? (
-        <span className="wl-mark" aria-hidden="true">
-          {mark}
-        </span>
+        <span aria-hidden="true">{mark}</span>
       ) : null}
       {markLabel ? <span className="sr-only">{markLabel}</span> : null}
       {label}

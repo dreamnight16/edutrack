@@ -59,68 +59,61 @@ export default function ResourcesPage() {
         kicker="RESOURCES · 同龄人在用的东西"
         title="资源库"
         lead="题解社区、官方入口、系统课程。每一条都标出类型、费用和它服务哪条赛道。"
-        color="emerald"
+        tone="mint"
+        plate="PLATE 03"
         facts={[
           { label: '收录', value: String(allResources.length) },
           { label: '完全免费', value: String(costCounts.free ?? 0) },
-          { label: '资源类型', value: `${typesInUse} / ${RESOURCE_TYPE_ORDER.length}` },
+          { label: '资源类型', value: typesInUse + ' / ' + RESOURCE_TYPE_ORDER.length },
           { label: '覆盖赛道', value: String(tracksCovered) },
         ]}
       />
 
-      <section className="wl-band wl-pad" aria-labelledby="library-heading">
-        <h2 id="library-heading" className="wl-kicker wl-secondary">
-          筛选与搜索
-        </h2>
+      <section className="ed-band ed-library" aria-labelledby="library-heading">
+        <aside className="ed-library__side" aria-label="筛选条件">
+          <ResourceSearch value={search} onChange={setSearch} />
+          <ResourceFilter
+            type={type}
+            cost={cost}
+            onTypeChange={setType}
+            onCostChange={setCost}
+            typeCounts={typeCounts}
+            costCounts={costCounts}
+          />
+        </aside>
 
-        <div className="grid gap-8 md:grid-cols-12" style={{ marginTop: '1.5rem' }}>
-          <div className="md:col-span-4">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <ResourceSearch value={search} onChange={setSearch} />
-              <ResourceFilter
-                type={type}
-                cost={cost}
-                onTypeChange={setType}
-                onCostChange={setCost}
-                typeCounts={typeCounts}
-                costCounts={costCounts}
-              />
-            </div>
-          </div>
-
-          <div className="md:col-span-8">
-            <p className="wl-secondary" style={{ fontSize: '0.875rem' }}>
-              匹配到 <strong className="wl-num">{results.length}</strong> 条，共{' '}
-              <span className="wl-num">{allResources.length}</span> 条。
+        <div className="ed-library__main">
+          <div className="ed-library__bar">
+            <h2 id="library-heading" className="d-kicker">
+              RESULTS · 筛选结果
+            </h2>
+            <p aria-live="polite">
+              匹配到 <b>{results.length}</b> 条，共 <b>{allResources.length}</b> 条。
             </p>
-
-            <div style={{ marginTop: '1rem' }}>
-              {results.length === 0 ? (
-                <EmptyState
-                  kicker="EMPTY"
-                  title="没有匹配的资源"
-                  description="换个关键词，或者放宽类型与费用条件。资源库目前只收录了三条赛道相关的条目。"
-                  action={
-                    <button type="button" className="wl-btn dn-focus" onClick={resetFilters}>
-                      清空筛选条件 <span aria-hidden="true">→</span>
-                    </button>
-                  }
-                />
-              ) : (
-                <ul className="wl-list">
-                  {results.map((resource, index) => (
-                    <ResourceCard key={resource.id} resource={resource} index={index} />
-                  ))}
-                </ul>
-              )}
-            </div>
           </div>
+
+          {results.length === 0 ? (
+            <EmptyState
+              kicker="EMPTY"
+              title="没有匹配的资源"
+              description="换个关键词，或者放宽类型与费用条件。资源库目前只收录了三条赛道相关的条目。"
+              action={
+                <button type="button" className="d-btn soft" onClick={resetFilters}>
+                  清空筛选条件 <span aria-hidden="true">→</span>
+                </button>
+              }
+            />
+          ) : (
+            <ul className="ed-reslist">
+              {results.map((resource, index) => (
+                <ResourceCard key={resource.id} resource={resource} index={index} />
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
-      <DataNote
-        detail={`本页共 ${allResources.length} 条，来自 src/data/resources/index.json。`}
-      />
+      <DataNote detail={'本页共 ' + allResources.length + ' 条，来自 src/data/resources/index.json。'} />
     </>
   );
 }

@@ -41,31 +41,27 @@ export default function AskPage() {
         kicker="LOOKUP · 本地关键词匹配"
         title="快速查找"
         lead="用一句话描述你的情况，看看已经收录的赛道和资源里有没有对得上的。没有模型，没有网络请求。"
-        color="violet"
+        tone="blue"
+        plate="PLATE 05"
         facts={[
           { label: '可比对的赛道', value: String(scope.tracks) },
           { label: '可比对的资源', value: String(scope.resources) },
         ]}
       >
-        <div style={{ marginTop: '2.5rem' }}>
-          <AskInput onSubmit={handleSubmit} loading={false} />
-        </div>
+        <AskInput onSubmit={handleSubmit} loading={false} />
       </PageHeader>
 
-      <section className="wl-band" aria-labelledby="ask-heading">
-        <h2 id="ask-heading" className="sr-only">
-          查找结果
-        </h2>
-
-        <div className="wl-pad">
-          <p className="wl-kicker wl-secondary">试试这样问</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.75rem' }}>
+      <section className="ed-band ed-lookup" aria-labelledby="ask-heading">
+        <div className="ed-lookup__examples">
+          <h2 id="ask-heading" className="d-kicker">
+            TRY · 试试这样问
+          </h2>
+          <div className="ed-actions">
             {EXAMPLES.map((example) => (
               <button
                 key={example}
                 type="button"
-                className="wl-btn dn-focus"
-                style={{ fontSize: '0.875rem', padding: '0.5rem 1rem' }}
+                className="d-chip"
                 onClick={() => handleSubmit(example)}
               >
                 {example}
@@ -74,28 +70,25 @@ export default function AskPage() {
           </div>
         </div>
 
-        <div style={{ marginTop: '2.5rem' }}>
-          {submitted ? (
-            <AskResult
-              query={query}
-              scope={scope}
-              tracks={matchedTracks}
-              resources={matchedResources}
-            />
-          ) : (
-            <div className="wl-pad">
-              <div className="wl-rule" />
-              <p className="wl-secondary" style={{ padding: '1.25rem 0', fontSize: '0.875rem' }}>
-                还没有提交问题。匹配范围是 src/data 里已经收录的 {scope.tracks} 条赛道和{' '}
-                {scope.resources} 条资源——匹配不到，只说明这里还没有对应内容，不代表这条路不存在。
-              </p>
-            </div>
-          )}
-        </div>
+        {submitted ? (
+          <AskResult
+            query={query}
+            scope={scope}
+            tracks={matchedTracks}
+            resources={matchedResources}
+          />
+        ) : (
+          <div className="ed-lookup__idle">
+            <p>
+              还没有提交问题。匹配范围是 src/data 里已经收录的 {scope.tracks} 条赛道和{' '}
+              {scope.resources} 条资源——匹配不到，只说明这里还没有对应内容，不代表这条路不存在。
+            </p>
+          </div>
+        )}
       </section>
 
       <DataNote
-        detail={`匹配逻辑见 src/lib/ask.ts：先做关键词命中，再按命中位置排序，全程在浏览器本地完成。`}
+        detail="匹配逻辑见 src/lib/ask.ts：先做关键词命中，再按命中位置排序，全程在浏览器本地完成。"
       />
     </>
   );

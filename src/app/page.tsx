@@ -1,15 +1,32 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { CategoryFilter, type CategorySelection } from '@/components/home/CategoryFilter';
 import { TrackCard } from '@/components/home/TrackCard';
 import { DataNote } from '@/components/layout/DataNote';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { getAllResources } from '@/lib/resources';
 import { getAllTimelineNodes } from '@/lib/timeline';
-import { CATEGORY_META, CATEGORY_ORDER, fieldClass } from '@/lib/theme';
+import { CATEGORY_META, CATEGORY_ORDER } from '@/lib/theme';
 import { getAllTracks, getTracksByCategory } from '@/lib/tracks';
 import { SITE } from '@/lib/site';
+
+const GUIDE = [
+  {
+    title: '先看时间',
+    body: '每条路从哪个学期开始、什么时候截止。同一段时间里，不同赛道会撞车。',
+  },
+  {
+    title: '再看成本',
+    body: '资源标了类型和费用。时间和钱都要算进去，免费的部分也标了出来。',
+  },
+  {
+    title: '最后看适合',
+    body: '适合与不适合并列写。这里不替你选路，只把选择需要的信息摊开。',
+  },
+];
 
 export default function HomePage() {
   const [category, setCategory] = useState<CategorySelection>('all');
@@ -29,97 +46,125 @@ export default function HomePage() {
 
   const covered = CATEGORY_ORDER.filter((id) => counts[id] > 0);
   const pending = CATEGORY_ORDER.filter((id) => counts[id] === 0);
+  const pad = (value: number) => String(value).padStart(2, '0');
 
   return (
     <>
-      <header className={fieldClass('teal')}>
-        <div className="wl-hero">
-          <p className="wl-kicker">
+      <header className="ed-hero">
+        <div className="ed-hero__text">
+          <div className="ed-hero__plate">
+            <span>PLATE 00</span>
+            <span>PATH ATLAS / 2026</span>
+          </div>
+
+          <p className="d-kicker">
             {SITE.latinName} · 升学赛道图鉴
           </p>
-          <h1 className="wl-display" style={{ marginTop: '1rem' }}>
-            看见同龄人的路
+
+          <h1 className="d-title ed-hero__title">
+            看见
+            <br />
+            <span>同龄人的路</span>
           </h1>
-          <p className="wl-lead" style={{ marginTop: '1.5rem' }}>
+
+          <p className="ed-lead">
             高考不是唯一的出路。竞赛、强基、综合评价各有自己的时间节点、资源需求和风险回报。
             这里把每条路摊开给你看——不替你判断，只帮你看到全貌。
           </p>
 
-          <dl className="wl-facts" style={{ marginTop: '2.5rem' }}>
-            <div>
-              <dt>赛道</dt>
-              <dd>{allTracks.length}</dd>
-            </div>
-            <div>
-              <dt>时间节点</dt>
-              <dd>{nodes.length}</dd>
-            </div>
-            <div>
-              <dt>资源</dt>
-              <dd>{resources.length}</dd>
-            </div>
-            <div>
-              <dt>分类覆盖</dt>
-              <dd>
-                {covered.length}
-                <span style={{ fontSize: '1rem' }}> / {CATEGORY_ORDER.length}</span>
-              </dd>
-            </div>
-          </dl>
+          <p className="ed-hero__index">
+            <span>{pad(allTracks.length)} 条赛道</span>
+            <span>{pad(nodes.length)} 个节点</span>
+            <span>{pad(resources.length)} 份资源</span>
+            <span>
+              {pad(covered.length)} / {pad(CATEGORY_ORDER.length)} 类有内容
+            </span>
+          </p>
 
-          <p style={{ marginTop: '1.75rem', fontSize: '0.875rem', maxWidth: '52ch' }}>
+          <div className="ed-hero__actions">
+            <a href="#routes" className="d-btn">
+              从三条路看起 <ArrowDown size={15} aria-hidden="true" />
+            </a>
+            <Link href="/compare" className="d-btn soft">
+              并排对照 <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        <aside className="ed-guide" aria-labelledby="guide-title">
+          <p className="d-kicker" id="guide-title">
+            HOW TO READ · 阅读方式
+          </p>
+          <ol className="ed-guide__list">
+            {GUIDE.map((item, index) => (
+              <li key={item.title}>
+                <span className="ed-guide__num" aria-hidden="true">
+                  {pad(index + 1)}
+                </span>
+                <div>
+                  <h2>{item.title}</h2>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="ed-guide__foot">
             已收录：{covered.map((id) => CATEGORY_META[id].label).join('、')}。
             {pending.length > 0
-              ? `${pending.map((id) => CATEGORY_META[id].label).join('、')}分类下还没有内容，正在补充。`
+              ? `${pending.map((id) => CATEGORY_META[id].label).join('、')}还没有对应赛道，筛选时会出现空状态。`
               : ''}
           </p>
-        </div>
+        </aside>
       </header>
 
-      <section className="wl-band" aria-labelledby="tracks-heading">
-        <div className="wl-pad">
-          <h2 id="tracks-heading" className="wl-kicker wl-secondary">
-            收录的赛道
-          </h2>
+      <section className="ed-band" id="routes" aria-labelledby="routes-heading">
+        <div className="ed-band__head">
+          <div className="ed-band__title">
+            <p className="d-kicker">01 / ROUTES · 路线索引</p>
+            <h2 id="routes-heading" className="d-h2">
+              三条已被收录的路
+            </h2>
+          </div>
+          <p className="ed-band__copy">
+            按分类筛选，或者直接进入一条赛道。每条路的关键节点和资源都能在详情页里逐项查看。
+          </p>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
-          <CategoryFilter selected={category} onSelect={setCategory} counts={counts} />
-        </div>
+        <CategoryFilter selected={category} onSelect={setCategory} counts={counts} />
 
-        <div className="wl-pad" style={{ marginTop: '1rem' }}>
+        <div className="ed-routes-wrap">
           {tracks.length === 0 ? (
             <EmptyState
-              kicker="EMPTY"
+              kicker="EMPTY CATEGORY"
               title="这个分类下还没有赛道"
               description="我们按赛道类型逐条整理，目前只覆盖了其中的一部分。切回「全部」可以看到已经收录的内容。"
               action={
-                <button
-                  type="button"
-                  className="wl-btn dn-focus"
-                  onClick={() => setCategory('all')}
-                >
+                <button type="button" className="d-btn soft" onClick={() => setCategory('all')}>
                   查看全部赛道 <span aria-hidden="true">→</span>
                 </button>
               }
             />
           ) : (
-            <div className="wl-trackgrid">
+            <ol className="ed-routes">
               {tracks.map((track, index) => (
-                <TrackCard
-                  key={track.id}
-                  track={track}
-                  index={index}
-                  total={tracks.length}
-                />
+                <li key={track.id}>
+                  <TrackCard track={track} index={index} />
+                </li>
               ))}
-            </div>
+            </ol>
           )}
+        </div>
+
+        <div className="ed-next">
+          <p>三条路放在一起，起点、终点和资源密度会更容易比较。</p>
+          <Link href="/compare" className="ed-link">
+            打开并排对照 <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
       <DataNote
-        detail={`本页数字分别统计自 src/data/tracks（${allTracks.length} 条赛道）与 src/data/timeline。`}
+        detail={`本页数字分别统计自 src/data/tracks（${allTracks.length} 条赛道）、src/data/timeline（${nodes.length} 个节点）与 src/data/resources（${resources.length} 条资源）。`}
       />
     </>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import type { GlobalTimelineNode } from '@/types';
 import { byGradeThenMonth, gradeLabel } from '@/lib/theme';
 
@@ -6,41 +7,34 @@ interface TrackRelatedTimelineProps {
   nodes: GlobalTimelineNode[];
 }
 
-/**
- * The shared timeline is not a separate silo: this track's slice of it is shown
- * here with a link back to the full timeline.
- */
 export function TrackRelatedTimeline({ nodes }: TrackRelatedTimelineProps) {
   if (nodes.length === 0) return null;
   const sorted = [...nodes].sort(byGradeThenMonth);
 
   return (
-    <section aria-labelledby="track-related">
-      <h2 id="track-related" className="wl-kicker wl-secondary">
-        共享时间线上属于这条路 · {sorted.length}
-      </h2>
+    <section className="ed-sec" aria-labelledby="track-related">
+      <div className="ed-sec__head">
+        <p className="d-kicker">05 / SHARED · 共享时间线</p>
+        <h2 id="track-related" className="d-h2">
+          三年里的 {sorted.length} 个交叉点
+        </h2>
+      </div>
 
-      <ul className="wl-list" style={{ marginTop: '1rem' }}>
+      <ol className="ed-related">
         {sorted.map((node) => (
-          <li key={`${node.grade}-${node.month}-${node.event}`}>
-            <div style={{ padding: '0.875rem 0' }}>
-              <p className="wl-secondary wl-num" style={{ fontSize: '0.75rem' }}>
-                {gradeLabel(node.grade)} · {node.month} 月
-              </p>
-              <p style={{ marginTop: '0.375rem', fontWeight: 600 }}>{node.event}</p>
-              <p className="wl-secondary" style={{ marginTop: '0.25rem', fontSize: '0.875rem' }}>
-                {node.action}
-              </p>
-            </div>
+          <li key={node.grade + '-' + node.month + '-' + node.event}>
+            <p className="ed-related__when">
+              {gradeLabel(node.grade)} · {node.month} 月
+            </p>
+            <p className="ed-related__event">{node.event}</p>
+            <p className="ed-related__action">{node.action}</p>
           </li>
         ))}
-      </ul>
+      </ol>
 
-      <p style={{ marginTop: '1rem' }}>
-        <Link href="/timeline" className="wl-link dn-focus" style={{ fontSize: '0.875rem' }}>
-          在完整时间线上看这三年的排布 <span aria-hidden="true">→</span>
-        </Link>
-      </p>
+      <Link href="/timeline" className="ed-link">
+        在完整时间线上看这三年的排布 <ArrowUpRight size={14} aria-hidden="true" />
+      </Link>
     </section>
   );
 }

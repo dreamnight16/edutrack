@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 
 interface BackLinkProps {
   href: string;
@@ -10,10 +11,9 @@ interface BackLinkProps {
 }
 
 /**
- * Origin & Return: when the visitor arrived from inside Worldline we go back
- * through the session history so the previous list, its filters and its scroll
- * position survive. A real href stays on the element, so middle-click, "open in
- * new tab" and the reload/deep-link case still work.
+ * When the visitor arrived from inside the site we go back through session
+ * history so the previous list, its filters and its scroll position survive.
+ * A real href stays on the element for new tabs and deep links.
  */
 export function BackLink({ href, label }: BackLinkProps) {
   const router = useRouter();
@@ -31,15 +31,14 @@ export function BackLink({ href, label }: BackLinkProps) {
   return (
     <Link
       href={href}
-      className="wl-link dn-focus"
-      style={{ display: 'inline-block', fontSize: '0.875rem', fontWeight: 600 }}
+      className="ed-back"
       onClick={(event) => {
         if (!fromSite) return;
         event.preventDefault();
         router.back();
       }}
     >
-      <span aria-hidden="true">← </span>
+      <ArrowLeft size={14} aria-hidden="true" />
       {label}
     </Link>
   );

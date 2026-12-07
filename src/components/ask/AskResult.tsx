@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { TagBadge } from '@/components/shared/TagBadge';
-import { categoryMeta } from '@/lib/theme';
+import { categoryMeta, toneClass } from '@/lib/theme';
 import type { ResourceEntry, TrackCard as TrackCardData } from '@/types';
 
 interface AskResultProps {
@@ -17,55 +18,62 @@ export function AskResult({ query, scope, tracks, resources }: AskResultProps) {
   const hasResults = tracks.length > 0 || resources.length > 0;
 
   return (
-    <div className="wl-pad" role="status" aria-live="polite">
-      <p className="wl-secondary" style={{ fontSize: '0.875rem' }}>
-        在 <span className="wl-num">{scope.tracks}</span> 条赛道和{' '}
-        <span className="wl-num">{scope.resources}</span> 条资源中做本地关键词匹配：
+    <div className="ed-askresult" role="status" aria-live="polite">
+      <p className="ed-askresult__scope">
+        在 <b>{scope.tracks}</b> 条赛道和 <b>{scope.resources}</b> 条资源中做本地关键词匹配：
         <strong>「{query}」</strong>
       </p>
 
       {!hasResults ? (
-        <div style={{ marginTop: '1.5rem' }}>
-          <EmptyState
-            kicker="NO MATCH"
-            title="没有匹配到内容"
-            description="本地匹配只认识收录过的词。换成更具体的说法，或者直接去赛道页和资源库自己翻。"
-            action={
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-                <Link href="/" className="wl-btn dn-focus">
-                  浏览全部赛道 <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/resources" className="wl-btn dn-focus">
-                  浏览资源库 <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            }
-          />
-        </div>
+        <EmptyState
+          kicker="NO MATCH"
+          title="没有匹配到内容"
+          description="本地匹配只认识收录过的词。换成更具体的说法，或者直接去赛道页和资源库自己翻。"
+          action={
+            <div className="ed-actions">
+              <Link href="/" className="d-btn soft">
+                浏览全部赛道 <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+              <Link href="/resources" className="d-btn soft">
+                浏览资源库 <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          }
+        />
       ) : null}
 
       {tracks.length > 0 ? (
-        <section style={{ marginTop: '2.5rem' }} aria-labelledby="ask-tracks">
-          <h2 id="ask-tracks" className="wl-kicker wl-secondary">
-            相关赛道 · {tracks.length}
-          </h2>
-          <ul className="wl-list" style={{ marginTop: '0.75rem' }}>
-            {tracks.map((track) => {
+        <section className="ed-askresult__sec" aria-labelledby="ask-tracks">
+          <div className="ed-sec__head">
+            <p className="d-kicker">MATCHED ROUTES · 命中的赛道</p>
+            <h2 id="ask-tracks" className="d-h2">
+              {tracks.length} 条赛道
+            </h2>
+          </div>
+          <ul className="ed-reslist">
+            {tracks.map((track, index) => {
               const meta = categoryMeta(track.category);
               return (
                 <li key={track.id}>
-                  <Link href={`/tracks/${track.id}`} className="wl-entry dn-focus">
-                    <span className="wl-entry__index" aria-hidden="true">
-                      →
+                  <Link
+                    href={'/tracks/' + track.id}
+                    className={'ed-result ' + toneClass(meta.tone)}
+                  >
+                    <span className="ed-result__num" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="wl-entry__main">
-                      <span className="wl-entry__title">{track.name}</span>
-                      <span className="wl-entry__desc">{track.oneLiner}</span>
-                      <span className="wl-entry__meta">
+                    <span className="ed-result__body">
+                      <span className="ed-result__meta">
+                        {meta.latin} / {meta.label}
+                      </span>
+                      <span className="ed-result__name">{track.name}</span>
+                      <span className="ed-result__line">{track.oneLiner}</span>
+                      <span className="ed-result__tags">
                         <TagBadge label={meta.label} />
-                        <TagBadge label={`${track.keyNodes.length} 个关键节点`} />
+                        <TagBadge label={track.keyNodes.length + ' 个关键节点'} />
                       </span>
                     </span>
+                    <ArrowUpRight className="ed-result__go" size={18} aria-hidden="true" />
                   </Link>
                 </li>
               );
@@ -75,11 +83,14 @@ export function AskResult({ query, scope, tracks, resources }: AskResultProps) {
       ) : null}
 
       {resources.length > 0 ? (
-        <section style={{ marginTop: '2.5rem' }} aria-labelledby="ask-resources">
-          <h2 id="ask-resources" className="wl-kicker wl-secondary">
-            相关资源 · {resources.length}
-          </h2>
-          <ul className="wl-list" style={{ marginTop: '0.75rem' }}>
+        <section className="ed-askresult__sec" aria-labelledby="ask-resources">
+          <div className="ed-sec__head">
+            <p className="d-kicker">MATCHED RESOURCES · 命中的资源</p>
+            <h2 id="ask-resources" className="d-h2">
+              {resources.length} 份资源
+            </h2>
+          </div>
+          <ul className="ed-reslist">
             {resources.map((resource, index) => (
               <ResourceCard key={resource.id} resource={resource} index={index} />
             ))}

@@ -1,69 +1,60 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { TrackCard as TrackCardData } from '@/types';
-import { byGradeThenMonth, categoryMeta, fieldClass } from '@/lib/theme';
+import { byGradeThenMonth, categoryMeta, toneClass } from '@/lib/theme';
 
 interface TrackCardProps {
   track: TrackCardData;
-  /** Position in the current filter result, used for the staggered entrance. */
+  /** Position in the current result, used for the catalog number. */
   index: number;
-  total: number;
 }
 
 /**
- * The cell rhythm adapts to the result count so the composition stays balanced
- * and the divider-coloured grid background is never exposed as an empty block.
+ * A route row in the index: catalog number, name, its span across school years,
+ * and how much material sits behind it. The whole row is one link, so the
+ * pointer target and the keyboard target are the same.
  */
-function cellClass(index: number, total: number): string {
-  if (total <= 1) return '';
-  if (total === 2 || total >= 4) return 'wl-trackfield--half';
-  return index === 0 ? 'wl-trackfield--featured' : 'wl-trackfield--half';
-}
-
-export function TrackCard({ track, index, total }: TrackCardProps) {
+export function TrackCard({ track, index }: TrackCardProps) {
   const meta = categoryMeta(track.category);
-  const first = [...track.keyNodes].sort(byGradeThenMonth)[0];
+  const ordered = [...track.keyNodes].sort(byGradeThenMonth);
+  const first = ordered[0];
+  const last = ordered[ordered.length - 1];
 
   return (
-    <Link
-      href={`/tracks/${track.id}`}
-      className={`wl-trackfield dn-interactive dn-focus dn-rise ${fieldClass(
-        meta.color
-      )} ${cellClass(index, total)}`}
-      style={{ '--dn-enter-index': index } as CSSProperties}
-    >
-      <p className="wl-kicker">
-        {meta.latin} · {meta.label}
-      </p>
+    <Link href={`/tracks/${track.id}`} className={`ed-route ${toneClass(meta.tone)}`}>
+      <span className="ed-route__num" aria-hidden="true">
+        {String(index + 1).padStart(2, '0')}
+      </span>
 
-      <div className="wl-trackfield__name">
-        <h3 className="wl-h2">{track.name}</h3>
-        <p style={{ marginTop: '0.5rem', maxWidth: '34ch' }}>{track.oneLiner}</p>
-      </div>
+      <span className="ed-route__body">
+        <span className="ed-route__meta">
+          {meta.latin} / {meta.label}
+        </span>
+        <span className="ed-route__name">{track.name}</span>
+        <span className="ed-route__line">{track.oneLiner}</span>
+      </span>
 
-      <dl className="wl-facts" style={{ marginTop: '1.25rem' }}>
-        <div>
-          <dt>关键节点</dt>
-          <dd>{track.keyNodes.length}</dd>
-        </div>
-        <div>
-          <dt>配套资源</dt>
-          <dd>{track.resources.length}</dd>
-        </div>
-      </dl>
+      <span className="ed-route__span">
+        <span className="ed-route__label">起点</span>
+        <span className="ed-route__value">
+          {first ? `${first.grade} · ${first.month} 月` : '未标注'}
+        </span>
+        <span className="ed-route__arrow" aria-hidden="true">
+          →
+        </span>
+        <span className="ed-route__label">终点</span>
+        <span className="ed-route__value">
+          {last ? `${last.grade} · ${last.month} 月` : '未标注'}
+        </span>
+      </span>
 
-      {first ? (
-        <p
-          className="wl-chip"
-          style={{ alignSelf: 'flex-start', marginTop: '1rem', borderColor: 'currentColor' }}
-        >
-          起点 {first.grade} · {first.month} 月
-        </p>
-      ) : null}
+      <span className="ed-route__count">
+        <b>{track.keyNodes.length}</b> 节点
+        <span aria-hidden="true">/</span>
+        <b>{track.resources.length}</b> 资源
+      </span>
 
-      <p className="wl-trackfield__more">
-        查看赛道 <span aria-hidden="true">→</span>
-      </p>
+      <ArrowUpRight className="ed-route__go" size={20} aria-hidden="true" />
     </Link>
   );
 }

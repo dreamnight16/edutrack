@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { TagBadge } from '@/components/shared/TagBadge';
 import type { ResourceEntry } from '@/types';
 import { COST_META, RESOURCE_TYPE_LABELS } from '@/lib/theme';
@@ -13,33 +13,29 @@ export function ResourceCard({ resource, index }: ResourceCardProps) {
   const cost = COST_META[resource.cost];
 
   return (
-    <li>
+    <li className="ed-res">
       <a
         href={resource.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="wl-entry dn-focus"
+        className="ed-res__link"
       >
-        <span className="wl-entry__index" aria-hidden="true">
+        <span className="ed-res__num" aria-hidden="true">
           {String(index + 1).padStart(2, '0')}
         </span>
 
-        <span className="wl-entry__main">
-          <span className="wl-entry__title">
+        <span className="ed-res__body">
+          <span className="ed-res__title">
             {resource.name}
-            <ExternalLink size={15} aria-hidden="true" />
+            <ArrowUpRight size={15} aria-hidden="true" />
             <span className="sr-only">（在新窗口打开外部网站）</span>
           </span>
 
-          <span className="wl-entry__desc">{resource.description}</span>
+          <span className="ed-res__desc">{resource.description}</span>
 
-          <span className="wl-entry__meta">
+          <span className="ed-res__tags">
             <TagBadge label={RESOURCE_TYPE_LABELS[resource.type]} />
-            <TagBadge
-              label={cost.label}
-              mark={cost.mark}
-              markLabel="费用类型："
-            />
+            <TagBadge label={cost.label} mark={cost.mark} markLabel="费用类型：" />
             {resource.tracks.map((trackId) => (
               <TagBadge key={trackId} label={getTrackById(trackId)?.name ?? trackId} />
             ))}

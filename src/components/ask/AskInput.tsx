@@ -17,32 +17,24 @@ export function AskInput({ onSubmit, loading }: AskInputProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="ask-query" className="wl-kicker">
-        你的情况
+    <form className="ed-ask" onSubmit={handleSubmit}>
+      <label htmlFor="ask-query" className="d-label">
+        用一句话描述你的情况
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row sm:gap-0" style={{ marginTop: '0.75rem' }}>
+      <div className="ed-ask__row">
         <input
           id="ask-query"
           name="query"
           type="text"
           placeholder="比如：我是河南高二理科生，对计算机感兴趣"
-          className="wl-input dn-focus sm:border-r-0"
-          style={{ flex: '1 1 auto' }}
+          className="d-input"
           disabled={loading}
         />
-        <button
-          type="submit"
-          disabled={loading}
-          className="wl-btn wl-btn--primary dn-interactive dn-focus"
-          style={{ flex: '0 0 auto' }}
-        >
+        <button type="submit" disabled={loading} className="d-btn ed-ask__btn">
           {loading ? '查找中…' : '查找'}
         </button>
       </div>
-      <p style={{ marginTop: '0.75rem', fontSize: '0.8125rem' }}>
-        关键词在本机匹配，不发送任何内容到网络。
-      </p>
+      <p className="ed-field__hint">关键词在本机匹配，不发送任何内容到网络。</p>
     </form>
   );
 }

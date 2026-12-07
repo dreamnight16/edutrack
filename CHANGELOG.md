@@ -9,10 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Adopted the DreamNight Design Language (DNDL v1.0, implementation 1.1.0). The
-  upstream `tokens.css`, `materials.css`, `motion.css` and `LICENSE` are vendored
-  verbatim in `public/vendor/dndl/` with a `VERSION` provenance file, and linked
-  from the root layout ahead of the product stylesheet.
+- Adopted the DreamNight Design Language (DNDL 2.0, implementation 2.0.0, upstream
+  revision 72b8eb4). `css/dndl.css`, `js/dndl.js`, `tokens.json`, the font assets
+  and `LICENSE` are vendored byte-for-byte in `public/vendor/dndl/` with a `VERSION`
+  provenance file, and linked from the root layout ahead of the product stylesheet.
 - `src/lib/theme.ts` (brand colour per track category, grade ordering, resource
   type/cost labels), `src/lib/trackView.ts` (merges a track's resource list with
   the resource library by URL) and `src/components/layout/SiteNav.tsx`.
@@ -22,6 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Migrated the interface from DNDL 1.1.0 to 2.0 (implementation 2.0.0,
+  upstream revision 72b8eb4). The vendored set is now css/dndl.css, js/dndl.js,
+  tokens.json and the font assets; routes, data flow and URLs are unchanged.
+- Replaced 9 px tone-coloured meta text with muted text (#696373) plus a 7 px
+  tone marker. The measured contrast is 4.81:1 on the page field and 5.46:1 on
+  cards. Added a 32 px icon.svg so the favicon request no longer returns 404.
 - Full layout and information architecture rework around solid brand colour
   fields, hairline segmentation and typographic hierarchy. Every route keeps its
   URL, data flow and behaviour; all figures are still derived from the bundled
@@ -34,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- The DNDL 1.1.0 `tokens.css`, `materials.css` and `motion.css` stylesheets,
+  superseded by `css/dndl.css`. No route referenced them after the migration.
 - `src/components/layout/BottomNav.tsx`, replaced by `SiteNav.tsx`. The bottom
   tab bar is preserved as the mobile presentation of the same navigation.
 - The decorative animated background on `body` (an infinite 16s loop) and the

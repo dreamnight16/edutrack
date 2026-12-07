@@ -17,21 +17,19 @@ export function CategoryFilter({ selected, onSelect, counts }: CategoryFilterPro
   ];
 
   return (
-    <div className="wl-pad">
-      <div className="wl-segbar" role="group" aria-label="按分类筛选赛道">
-        {options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className="wl-seg dn-focus"
-            aria-pressed={selected === option.id}
-            onClick={() => onSelect(option.id)}
-          >
-            <span>{option.label}</span>
-            <span className="wl-seg__count">{counts[option.id] ?? 0}</span>
-          </button>
-        ))}
-      </div>
+    <div className="ed-filters" role="group" aria-label="按分类筛选赛道">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          className={`d-chip ${selected === option.id ? 'on' : ''}`}
+          aria-pressed={selected === option.id}
+          onClick={() => onSelect(option.id)}
+        >
+          {option.label}
+          <span className="ed-filters__count">{counts[option.id] ?? 0}</span>
+        </button>
+      ))}
     </div>
   );
 }

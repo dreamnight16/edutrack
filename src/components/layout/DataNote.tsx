@@ -7,16 +7,15 @@ interface DataNoteProps {
 
 /**
  * Every figure in this product comes from JSON committed to the repository.
- * This bar states that plainly instead of implying live data.
+ * This note states that plainly instead of implying live data.
  */
 export function DataNote({ detail }: DataNoteProps) {
   return (
-    <aside className="wl-pad" aria-label="数据说明">
-      <div className="wl-rule" />
-      <p className="wl-secondary" style={{ fontSize: '0.8125rem', padding: '0.875rem 0' }}>
-        <span className="wl-mark" aria-hidden="true">
-          §
-        </span>{' '}
+    <aside className="ed-note" aria-label="数据说明">
+      <span className="ed-note__mark" aria-hidden="true">
+        §
+      </span>
+      <p>
         {STATIC_DATA_NOTE}
         {detail ? ` ${detail}` : ''}
       </p>

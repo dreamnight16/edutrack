@@ -49,49 +49,42 @@ export function TimelineList({ nodes }: TimelineListProps) {
   return (
     <>
       {groupByGrade(nodes).map((group) => (
-        <section className="wl-rail wl-pad" key={group.grade} aria-label={gradeLabel(group.grade)}>
-          <header className="wl-rail__head">
-            <h2 className="wl-h2">{group.grade}</h2>
-            <p className="wl-secondary" style={{ fontSize: '0.8125rem', marginTop: '0.375rem' }}>
-              {group.nodes.length} 个节点
-            </p>
+        <section className="ed-term" key={group.grade} aria-label={gradeLabel(group.grade)}>
+          <header className="ed-term__head">
+            <h2 className="d-h2">{group.grade}</h2>
+            <p className="ed-term__count">{group.nodes.length} 个节点</p>
           </header>
 
-          <ol className="wl-rail__list">
+          <ol className="ed-timeline">
             {group.nodes.map((node) => (
-              <li key={`${node.grade}-${node.month}-${node.event}`}>
+              <li key={node.grade + '-' + node.month + '-' + node.event}>
                 <button
                   type="button"
-                  className="wl-node dn-focus"
+                  className="ed-tl"
                   onClick={(event) => open(node, event.currentTarget)}
                 >
-                  <span className="wl-node__month">
+                  <span className="ed-tl__month" aria-hidden="true">
                     {node.month}
-                    <span>月</span>
+                    <small>月</small>
                   </span>
 
-                  <span className="wl-node__body">
-                    <span className="wl-node__event">{node.event}</span>
-                    <span className="wl-node__action">{node.action}</span>
-                    <span className="wl-node__meta">
+                  <span className="ed-tl__body">
+                    <span className="ed-tl__event">{node.event}</span>
+                    <span className="ed-tl__action">{node.action}</span>
+                    <span className="ed-tl__meta">
                       {node.tracks.map((trackId) => (
-                        <span className="wl-chip" key={trackId}>
+                        <span className="d-chip ed-tl__track" key={trackId}>
                           {getTrackById(trackId)?.name ?? trackId}
                         </span>
                       ))}
                       {node.deadline ? (
-                        <span className="wl-flag">
-                          <span className="wl-mark" aria-hidden="true">
-                            ⏱
-                          </span>
-                          截止 {node.deadline}
-                        </span>
+                        <span className="ed-flag">截止 {node.deadline}</span>
                       ) : null}
                     </span>
                   </span>
 
-                  <span className="wl-node__open">
-                    展开详情 <span aria-hidden="true">→</span>
+                  <span className="ed-tl__cue" aria-hidden="true">
+                    展开 <span>→</span>
                   </span>
                 </button>
               </li>

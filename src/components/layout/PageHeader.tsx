@@ -1,5 +1,5 @@
-import type { BrandColor } from '@/lib/theme';
-import { fieldClass } from '@/lib/theme';
+import type { CategoryTone } from '@/lib/theme';
+import { toneClass } from '@/lib/theme';
 
 export interface PageFact {
   label: string;
@@ -10,38 +10,35 @@ interface PageHeaderProps {
   kicker: string;
   title: string;
   lead?: string;
-  color: BrandColor;
+  tone: CategoryTone;
+  /** Short plate code shown at the top right, for example PLATE 03. */
+  plate?: string;
   facts?: PageFact[];
-  /** Interactive content that belongs inside the colour field. */
+  /** Interactive content that belongs under the page statement. */
   children?: React.ReactNode;
 }
 
 /**
- * A page opens with a solid brand colour field rather than a white card:
- * the heading, the numbers and the page's own controls sit directly on colour.
+ * A page opens as a printed plate: kicker, title and the numbers that describe
+ * the whole page, separated by a rule from the working area below.
  */
-export function PageHeader({
-  kicker,
-  title,
-  lead,
-  color,
-  facts,
-  children,
-}: PageHeaderProps) {
+export function PageHeader({ kicker, title, lead, tone, plate, facts, children }: PageHeaderProps) {
   return (
-    <header className={fieldClass(color)}>
-      <div className="wl-masthead">
-        <p className="wl-kicker">{kicker}</p>
-        <h1 className="wl-h1" style={{ marginTop: '0.75rem' }}>
-          {title}
-        </h1>
-        {lead ? (
-          <p className="wl-lead" style={{ marginTop: '1rem' }}>
-            {lead}
-          </p>
-        ) : null}
+    <header className={`ed-pagehead ${toneClass(tone)}`}>
+      <div className="ed-pagehead__line">
+        <p className="d-kicker">{kicker}</p>
+        <span className="ed-pagehead__plate" aria-hidden="true">
+          {plate ?? 'PLATE / ATLAS'}
+        </span>
+      </div>
+
+      <div className="d-head ed-pagehead__head">
+        <div className="ed-pagehead__text">
+          <h1 className="d-title ed-pagehead__title">{title}</h1>
+          {lead ? <p className="ed-lead">{lead}</p> : null}
+        </div>
         {facts && facts.length > 0 ? (
-          <dl className="wl-facts" style={{ marginTop: '2rem' }}>
+          <dl className="ed-facts">
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
@@ -50,8 +47,9 @@ export function PageHeader({
             ))}
           </dl>
         ) : null}
-        {children}
       </div>
+
+      {children}
     </header>
   );
 }
