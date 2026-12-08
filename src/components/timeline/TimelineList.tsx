@@ -51,7 +51,7 @@ export function TimelineList({ nodes }: TimelineListProps) {
       {groupByGrade(nodes).map((group) => (
         <section className="ed-term" key={group.grade} aria-label={gradeLabel(group.grade)}>
           <header className="ed-term__head">
-            <h2 className="d-h2">{group.grade}</h2>
+            <h2 className="d3-h2">{group.grade}</h2>
             <p className="ed-term__count">{group.nodes.length} 个节点</p>
           </header>
 
@@ -73,7 +73,7 @@ export function TimelineList({ nodes }: TimelineListProps) {
                     <span className="ed-tl__action">{node.action}</span>
                     <span className="ed-tl__meta">
                       {node.tracks.map((trackId) => (
-                        <span className="d-chip ed-tl__track" key={trackId}>
+                        <span className="d3-chip ed-tl__track" key={trackId}>
                           {getTrackById(trackId)?.name ?? trackId}
                         </span>
                       ))}

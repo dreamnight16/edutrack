@@ -18,7 +18,7 @@ export function GradeSelector({ selected, onSelect, counts }: GradeSelectorProps
         <button
           key={option.id}
           type="button"
-          className={'d-chip ed-filter__chip' + (selected === option.id ? ' on' : '')}
+          className={'d3-chip' + (selected === option.id ? ' is-active' : '')}
           aria-pressed={selected === option.id}
           onClick={() => onSelect(option.id)}
         >

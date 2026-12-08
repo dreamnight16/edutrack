@@ -22,12 +22,12 @@ export function CategoryFilter({ selected, onSelect, counts }: CategoryFilterPro
         <button
           key={option.id}
           type="button"
-          className={`d-chip ${selected === option.id ? 'on' : ''}`}
+          className={'d3-chip' + (selected === option.id ? ' is-active' : '')}
           aria-pressed={selected === option.id}
           onClick={() => onSelect(option.id)}
         >
           {option.label}
-          <span className="ed-filters__count">{counts[option.id] ?? 0}</span>
+          <span className="ed-filter__count">{counts[option.id] ?? 0}</span>
         </button>
       ))}
     </div>

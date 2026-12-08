@@ -14,10 +14,8 @@ export function TrackRelatedTimeline({ nodes }: TrackRelatedTimelineProps) {
   return (
     <section className="ed-sec" aria-labelledby="track-related">
       <div className="ed-sec__head">
-        <p className="d-kicker">05 / SHARED · 共享时间线</p>
-        <h2 id="track-related" className="d-h2">
-          三年里的 {sorted.length} 个交叉点
-        </h2>
+        <p className="d3-kicker">05 / SHARED · 共享时间线</p>
+        <h2 id="track-related">三年里的 {sorted.length} 个交叉点</h2>
       </div>
 
       <ol className="ed-related">

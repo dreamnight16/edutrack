@@ -20,10 +20,8 @@ export function TrackTimeline({ nodes }: TrackTimelineProps) {
   return (
     <section className="ed-sec" aria-labelledby="track-nodes">
       <div className="ed-sec__head">
-        <p className="d-kicker">02 / SEQUENCE · 关键时间节点</p>
-        <h2 id="track-nodes" className="d-h2">
-          {nodes.length} 个节点
-        </h2>
+        <p className="d3-kicker">02 / SEQUENCE · 关键时间节点</p>
+        <h2 id="track-nodes">{nodes.length} 个节点</h2>
       </div>
 
       {ordered.map(([grade, gradeNodes]) => (

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { DataNote } from '@/components/layout/DataNote';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { byGradeThenMonth, categoryMeta, toneClass } from '@/lib/theme';
+import { byGradeThenMonth, categoryMeta } from '@/lib/theme';
 import { buildTrackResources } from '@/lib/trackView';
 import { getAllTracks } from '@/lib/tracks';
 
@@ -17,7 +17,6 @@ interface CompareRow {
   name: string;
   category: string;
   latin: string;
-  tone: ReturnType<typeof categoryMeta>['tone'];
   oneLiner: string;
   start: string;
   end: string;
@@ -42,7 +41,6 @@ export default function ComparePage() {
       name: track.name,
       category: meta.label,
       latin: meta.latin,
-      tone: meta.tone,
       oneLiner: track.oneLiner,
       start: spanLabel(ordered[0]),
       end: spanLabel(ordered[ordered.length - 1]),
@@ -72,8 +70,8 @@ export default function ComparePage() {
       <section className="ed-band" aria-labelledby="compare-heading">
         <div className="ed-band__head">
           <div className="ed-band__title">
-            <p className="d-kicker">02 / COMPARISON · 对照字段</p>
-            <h2 id="compare-heading" className="d-h2">
+            <p className="d3-kicker">02 / COMPARISON · 对照字段</p>
+            <h2 id="compare-heading" className="d3-h2">
               每条路的同一组事实
             </h2>
           </div>
@@ -82,45 +80,60 @@ export default function ComparePage() {
           </p>
         </div>
 
-        <div className="ed-compare">
-          {rows.map((row, index) => (
-            <article key={row.id} className={`ed-compare__card ${toneClass(row.tone)}`}>
-              <div className="ed-compare__top">
-                <span className="ed-compare__num" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="ed-compare__meta">
-                  {row.latin} / {row.category}
-                </span>
-              </div>
-
-              <h3 className="ed-compare__name">{row.name}</h3>
-              <p className="ed-compare__line">{row.oneLiner}</p>
-
-              <dl className="ed-compare__rows">
-                <div>
-                  <dt>起点</dt>
-                  <dd>{row.start}</dd>
-                </div>
-                <div>
-                  <dt>终点</dt>
-                  <dd>{row.end}</dd>
-                </div>
-                <div>
-                  <dt>关键节点</dt>
-                  <dd>
+        <div className="d3-table-wrap ed-compare">
+          <table className="d3-table">
+            <caption className="d3-table__caption">
+              三条赛道按同一组字段横向对照；每列可以独立阅读，顺序不代表推荐。
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">字段</th>
+                {rows.map((row) => (
+                  <th scope="col" key={row.id}>
+                    <span className="ed-compare__name">
+                      <span className="ed-compare__meta">
+                        {row.latin} / {row.category}
+                      </span>
+                      <strong>{row.name}</strong>
+                      <span className="ed-compare__line">{row.oneLiner}</span>
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">起点</th>
+                {rows.map((row) => (
+                  <td key={row.id}>{row.start}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">终点</th>
+                {rows.map((row) => (
+                  <td key={row.id}>{row.end}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">关键节点</th>
+                {rows.map((row) => (
+                  <td key={row.id}>
                     <b>{row.nodeCount}</b> 个
-                  </dd>
-                </div>
-                <div>
-                  <dt>配套资源</dt>
-                  <dd>
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">配套资源</th>
+                {rows.map((row) => (
+                  <td key={row.id}>
                     <b>{row.resourceCount}</b> 条，其中免费 <b>{row.freeCount}</b> 条
-                  </dd>
-                </div>
-                <div>
-                  <dt>适合</dt>
-                  <dd>
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">适合</th>
+                {rows.map((row) => (
+                  <td key={row.id}>
                     <ul className="ed-compare__list">
                       {row.suitableFor.map((item) => (
                         <li key={item}>
@@ -129,11 +142,13 @@ export default function ComparePage() {
                         </li>
                       ))}
                     </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>不适合</dt>
-                  <dd>
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">不适合</th>
+                {rows.map((row) => (
+                  <td key={row.id}>
                     <ul className="ed-compare__list ed-compare__list--no">
                       {row.notSuitableFor.map((item) => (
                         <li key={item}>
@@ -142,20 +157,26 @@ export default function ComparePage() {
                         </li>
                       ))}
                     </ul>
-                  </dd>
-                </div>
-              </dl>
-
-              <Link href={`/tracks/${row.id}`} className="ed-link">
-                打开档案 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-            </article>
-          ))}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row">档案</th>
+                {rows.map((row) => (
+                  <td key={row.id}>
+                    <Link href={`/tracks/${row.id}`} className="ed-link">
+                      打开档案 <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
       <aside className="ed-boundary" aria-labelledby="boundary-heading">
-        <p className="d-kicker">DATA BOUNDARY · 数据边界</p>
+        <p className="d3-kicker">DATA BOUNDARY · 数据边界</p>
         <h2 id="boundary-heading">院校和专业还没有成为可筛选的对象</h2>
         <p>
           强基计划的概述里只有一句「39 所双一流高校」，没有院校名单；三条赛道都没有结构化的「专业」字段。

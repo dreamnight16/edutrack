@@ -69,47 +69,59 @@ export default function ResourcesPage() {
         ]}
       />
 
-      <section className="ed-band ed-library" aria-labelledby="library-heading">
-        <aside className="ed-library__side" aria-label="筛选条件">
-          <ResourceSearch value={search} onChange={setSearch} />
-          <ResourceFilter
-            type={type}
-            cost={cost}
-            onTypeChange={setType}
-            onCostChange={setCost}
-            typeCounts={typeCounts}
-            costCounts={costCounts}
-          />
-        </aside>
-
-        <div className="ed-library__main">
-          <div className="ed-library__bar">
-            <h2 id="library-heading" className="d-kicker">
-              RESULTS · 筛选结果
+      <section className="ed-band" aria-labelledby="library-heading">
+        <div className="ed-band__head">
+          <div className="ed-band__title">
+            <p className="d3-kicker">02 / LIBRARY · 筛选与检索</p>
+            <h2 id="library-heading" className="d3-h2">
+              按类型、费用和关键词筛
             </h2>
-            <p aria-live="polite">
-              匹配到 <b>{results.length}</b> 条，共 <b>{allResources.length}</b> 条。
-            </p>
           </div>
+          <p className="ed-band__copy">
+            搜索只匹配标题与描述。清空条件后回到全部条目，计数随筛选实时变化。
+          </p>
+        </div>
 
-          {results.length === 0 ? (
-            <EmptyState
-              kicker="EMPTY"
-              title="没有匹配的资源"
-              description="换个关键词，或者放宽类型与费用条件。资源库目前只收录了三条赛道相关的条目。"
-              action={
-                <button type="button" className="d-btn soft" onClick={resetFilters}>
-                  清空筛选条件 <span aria-hidden="true">→</span>
-                </button>
-              }
+        <div className="ed-library">
+          <aside className="ed-library__side" aria-label="筛选条件">
+            <ResourceSearch value={search} onChange={setSearch} />
+            <ResourceFilter
+              type={type}
+              cost={cost}
+              onTypeChange={setType}
+              onCostChange={setCost}
+              typeCounts={typeCounts}
+              costCounts={costCounts}
             />
-          ) : (
-            <ul className="ed-reslist">
-              {results.map((resource, index) => (
-                <ResourceCard key={resource.id} resource={resource} index={index} />
-              ))}
-            </ul>
-          )}
+          </aside>
+
+          <div className="ed-library__main">
+            <div className="ed-library__bar">
+              <p className="d3-kicker">RESULTS · 筛选结果</p>
+              <p aria-live="polite">
+                匹配到 <b>{results.length}</b> 条，共 <b>{allResources.length}</b> 条。
+              </p>
+            </div>
+
+            {results.length === 0 ? (
+              <EmptyState
+                kicker="EMPTY"
+                title="没有匹配的资源"
+                description="换个关键词，或者放宽类型与费用条件。资源库目前只收录了三条赛道相关的条目。"
+                action={
+                  <button type="button" className="d3-btn d3-btn--outline" onClick={resetFilters}>
+                    清空筛选条件 <span aria-hidden="true">→</span>
+                  </button>
+                }
+              />
+            ) : (
+              <ul className="ed-reslist">
+                {results.map((resource, index) => (
+                  <ResourceCard key={resource.id} resource={resource} index={index} />
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </section>
 

@@ -53,7 +53,7 @@ export default function AskPage() {
 
       <section className="ed-band ed-lookup" aria-labelledby="ask-heading">
         <div className="ed-lookup__examples">
-          <h2 id="ask-heading" className="d-kicker">
+          <h2 id="ask-heading" className="d3-kicker">
             TRY · 试试这样问
           </h2>
           <div className="ed-actions">
@@ -61,7 +61,7 @@ export default function AskPage() {
               <button
                 key={example}
                 type="button"
-                className="d-chip"
+                className="d3-chip"
                 onClick={() => handleSubmit(example)}
               >
                 {example}

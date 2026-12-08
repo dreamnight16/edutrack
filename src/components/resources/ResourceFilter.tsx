@@ -41,7 +41,7 @@ export function ResourceFilter({
   return (
     <div className="ed-filter">
       <div className="ed-filter__group">
-        <p className="d-label" id="filter-type-label">
+        <p className="d3-label" id="filter-type-label">
           资源类型
         </p>
         <div className="ed-filter__options" role="group" aria-labelledby="filter-type-label">
@@ -49,7 +49,7 @@ export function ResourceFilter({
             <button
               key={option.id}
               type="button"
-              className={'d-chip ed-filter__chip' + (type === option.id ? ' on' : '')}
+              className={'d3-chip' + (type === option.id ? ' is-active' : '')}
               aria-pressed={type === option.id}
               onClick={() => onTypeChange(option.id)}
             >
@@ -61,7 +61,7 @@ export function ResourceFilter({
       </div>
 
       <div className="ed-filter__group">
-        <p className="d-label" id="filter-cost-label">
+        <p className="d3-label" id="filter-cost-label">
           费用
         </p>
         <div className="ed-filter__options" role="group" aria-labelledby="filter-cost-label">
@@ -69,12 +69,14 @@ export function ResourceFilter({
             <button
               key={option.id}
               type="button"
-              className={'d-chip ed-filter__chip' + (cost === option.id ? ' on' : '')}
+              className={'d3-chip' + (cost === option.id ? ' is-active' : '')}
               aria-pressed={cost === option.id}
               onClick={() => onCostChange(option.id)}
             >
               <span>
-                {option.mark ? <span className="ed-mark" aria-hidden="true">{option.mark} </span> : null}
+                {option.mark ? (
+                  <span aria-hidden="true">{option.mark} </span>
+                ) : null}
                 {option.label}
               </span>
               <span className="ed-filter__count">{costCounts[option.id] ?? 0}</span>

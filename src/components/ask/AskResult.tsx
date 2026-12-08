@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { ResourceCard } from '@/components/resources/ResourceCard';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { TagBadge } from '@/components/shared/TagBadge';
-import { categoryMeta, toneClass } from '@/lib/theme';
+import { categoryMeta } from '@/lib/theme';
 import type { ResourceEntry, TrackCard as TrackCardData } from '@/types';
 
 interface AskResultProps {
@@ -31,10 +31,10 @@ export function AskResult({ query, scope, tracks, resources }: AskResultProps) {
           description="本地匹配只认识收录过的词。换成更具体的说法，或者直接去赛道页和资源库自己翻。"
           action={
             <div className="ed-actions">
-              <Link href="/" className="d-btn soft">
+              <Link href="/" className="d3-btn d3-btn--outline">
                 浏览全部赛道 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
-              <Link href="/resources" className="d-btn soft">
+              <Link href="/resources" className="d3-btn d3-btn--outline">
                 浏览资源库 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
@@ -45,20 +45,15 @@ export function AskResult({ query, scope, tracks, resources }: AskResultProps) {
       {tracks.length > 0 ? (
         <section className="ed-askresult__sec" aria-labelledby="ask-tracks">
           <div className="ed-sec__head">
-            <p className="d-kicker">MATCHED ROUTES · 命中的赛道</p>
-            <h2 id="ask-tracks" className="d-h2">
-              {tracks.length} 条赛道
-            </h2>
+            <p className="d3-kicker">MATCHED ROUTES · 命中的赛道</p>
+            <h2 id="ask-tracks">{tracks.length} 条赛道</h2>
           </div>
           <ul className="ed-reslist">
             {tracks.map((track, index) => {
               const meta = categoryMeta(track.category);
               return (
                 <li key={track.id}>
-                  <Link
-                    href={'/tracks/' + track.id}
-                    className={'ed-result ' + toneClass(meta.tone)}
-                  >
+                  <Link href={'/tracks/' + track.id} className="ed-result">
                     <span className="ed-result__num" aria-hidden="true">
                       {String(index + 1).padStart(2, '0')}
                     </span>
@@ -85,10 +80,8 @@ export function AskResult({ query, scope, tracks, resources }: AskResultProps) {
       {resources.length > 0 ? (
         <section className="ed-askresult__sec" aria-labelledby="ask-resources">
           <div className="ed-sec__head">
-            <p className="d-kicker">MATCHED RESOURCES · 命中的资源</p>
-            <h2 id="ask-resources" className="d-h2">
-              {resources.length} 份资源
-            </h2>
+            <p className="d3-kicker">MATCHED RESOURCES · 命中的资源</p>
+            <h2 id="ask-resources">{resources.length} 份资源</h2>
           </div>
           <ul className="ed-reslist">
             {resources.map((resource, index) => (

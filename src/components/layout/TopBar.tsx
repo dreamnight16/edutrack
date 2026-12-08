@@ -1,42 +1,43 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { ArrowUpRight } from 'lucide-react';
-import { SITE } from '@/lib/site';
-
-const SECTIONS: Array<{ match: (path: string) => boolean; label: string }> = [
-  { match: (path) => path === '/', label: '路径总览' },
-  { match: (path) => path === '/compare', label: '三条路对照' },
-  { match: (path) => path === '/timeline', label: '三年时间线' },
-  { match: (path) => path === '/resources', label: '资源库' },
-  { match: (path) => path === '/ask', label: '快速查找' },
-  { match: (path) => path.startsWith('/tracks/'), label: '赛道档案' },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { SunMoon } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { isCurrentPath, TABS } from "./SiteNav";
 
 export function TopBar() {
   const pathname = usePathname();
-  const section = SECTIONS.find((item) => item.match(pathname))?.label ?? '路径总览';
 
   return (
-    <header className="d-top ed-top">
-      <p className="d-crumb">
-        <span>{SITE.latinName}</span>
-        <span aria-hidden="true">/</span>
-        <b>{section}</b>
-      </p>
-      <div className="d-topact">
-        <span className="ed-top__stamp">STATIC · v{SITE.dataVersion}</span>
-        {pathname !== '/compare' ? (
-          <Link href="/compare" className="d-mini">
-            并排对照 <ArrowUpRight size={13} aria-hidden="true" />
+    <header className="d3-topbar">
+      <Link href="/" className="d3-topbar__brand">
+        {SITE.name}
+        <span>{SITE.latinName} / PATH ATLAS</span>
+      </Link>
+      <nav className="d3-topbar__nav" aria-label="页面">
+        {TABS.map((tab) => (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className="d3-topbar__link"
+            aria-current={isCurrentPath(pathname, tab.href) ? "page" : undefined}
+          >
+            {tab.label}
           </Link>
-        ) : (
-          <Link href="/" className="d-mini">
-            回到总览 <ArrowUpRight size={13} aria-hidden="true" />
-          </Link>
-        )}
-      </div>
+        ))}
+      </nav>
+      <span className="d3-topbar__spacer" />
+      <span className="d3-topbar__meta">STATIC · v{SITE.dataVersion}</span>
+      <button
+        type="button"
+        className="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon"
+        data-theme-toggle
+        data-tooltip="切换纸张 / 终端主题"
+        aria-label="切换纸张或终端主题"
+      >
+        <SunMoon size={15} aria-hidden="true" />
+      </button>
     </header>
   );
 }

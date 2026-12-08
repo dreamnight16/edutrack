@@ -22,10 +22,8 @@ export function TrackOverview({ track }: TrackOverviewProps) {
   return (
     <section className="ed-sec" aria-labelledby="track-overview">
       <div className="ed-sec__head">
-        <p className="d-kicker">01 / CONTEXT · 这是什么路</p>
-        <h2 id="track-overview" className="d-h2">
-          这条路怎么走
-        </h2>
+        <p className="d3-kicker">01 / CONTEXT · 这是什么路</p>
+        <h2 id="track-overview">这条路怎么走</h2>
       </div>
       <div className="ed-prose">{withEmphasis(track.overview)}</div>
     </section>

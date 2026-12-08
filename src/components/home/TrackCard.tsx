@@ -21,7 +21,7 @@ export function TrackCard({ track, index }: TrackCardProps) {
   const last = ordered[ordered.length - 1];
 
   return (
-    <Link href={`/tracks/${track.id}`} className={`ed-route ${toneClass(meta.tone)}`}>
+    <Link href={'/tracks/' + track.id} className={'ed-route ' + toneClass(meta.tone)}>
       <span className="ed-route__num" aria-hidden="true">
         {String(index + 1).padStart(2, '0')}
       </span>
@@ -35,26 +35,27 @@ export function TrackCard({ track, index }: TrackCardProps) {
       </span>
 
       <span className="ed-route__span">
-        <span className="ed-route__label">起点</span>
-        <span className="ed-route__value">
-          {first ? `${first.grade} · ${first.month} 月` : '未标注'}
+        <span>
+          <span className="ed-route__label">起点</span>
+          <b>{first ? first.grade + ' · ' + first.month + ' 月' : '未标注'}</b>
         </span>
-        <span className="ed-route__arrow" aria-hidden="true">
-          →
-        </span>
-        <span className="ed-route__label">终点</span>
-        <span className="ed-route__value">
-          {last ? `${last.grade} · ${last.month} 月` : '未标注'}
+        <span aria-hidden="true">→</span>
+        <span>
+          <span className="ed-route__label">终点</span>
+          <b>{last ? last.grade + ' · ' + last.month + ' 月' : '未标注'}</b>
         </span>
       </span>
 
       <span className="ed-route__count">
-        <b>{track.keyNodes.length}</b> 节点
-        <span aria-hidden="true">/</span>
-        <b>{track.resources.length}</b> 资源
+        <span>
+          <b>{track.keyNodes.length}</b> 节点
+        </span>
+        <span>
+          <b>{track.resources.length}</b> 资源
+        </span>
       </span>
 
-      <ArrowUpRight className="ed-route__go" size={20} aria-hidden="true" />
+      <ArrowUpRight className="ed-route__go" size={18} aria-hidden="true" />
     </Link>
   );
 }

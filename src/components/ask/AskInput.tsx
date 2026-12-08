@@ -18,7 +18,7 @@ export function AskInput({ onSubmit, loading }: AskInputProps) {
 
   return (
     <form className="ed-ask" onSubmit={handleSubmit}>
-      <label htmlFor="ask-query" className="d-label">
+      <label htmlFor="ask-query" className="d3-label">
         用一句话描述你的情况
       </label>
       <div className="ed-ask__row">
@@ -27,14 +27,14 @@ export function AskInput({ onSubmit, loading }: AskInputProps) {
           name="query"
           type="text"
           placeholder="比如：我是河南高二理科生，对计算机感兴趣"
-          className="d-input"
+          className="d3-input"
           disabled={loading}
         />
-        <button type="submit" disabled={loading} className="d-btn ed-ask__btn">
+        <button type="submit" disabled={loading} className="d3-btn ed-ask__btn">
           {loading ? '查找中…' : '查找'}
         </button>
       </div>
-      <p className="ed-field__hint">关键词在本机匹配，不发送任何内容到网络。</p>
+      <p className="d3-field__hint">关键词在本机匹配，不发送任何内容到网络。</p>
     </form>
   );
 }

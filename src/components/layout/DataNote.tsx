@@ -1,23 +1,17 @@
-import { STATIC_DATA_NOTE } from '@/lib/site';
+import { STATIC_DATA_NOTE } from "@/lib/site";
 
 interface DataNoteProps {
-  /** What this page's numbers were counted from. */
+  /** One extra sentence about what this page reads, if it differs from the site default. */
   detail?: string;
 }
 
-/**
- * Every figure in this product comes from JSON committed to the repository.
- * This note states that plainly instead of implying live data.
- */
 export function DataNote({ detail }: DataNoteProps) {
   return (
-    <aside className="ed-note" aria-label="数据说明">
-      <span className="ed-note__mark" aria-hidden="true">
-        §
-      </span>
-      <p>
+    <aside className="d3-aside-note ed-note" aria-label="数据说明">
+      <p className="d3-kicker">DATA NOTE · 数据来源</p>
+      <p className="d3-small">
         {STATIC_DATA_NOTE}
-        {detail ? ` ${detail}` : ''}
+        {detail ? " " + detail : ""}
       </p>
     </aside>
   );

@@ -1,0 +1,806 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-08T14:42:54.049Z",
+    "base": "http://127.0.0.1:3300",
+    "pass": true,
+    "failures": 0
+  },
+  "results": [
+    {
+      "url": "http://127.0.0.1:3300/",
+      "route": "/",
+      "theme": "paper",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 129,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 113,
+          "elements": 176,
+          "distinctFontSizes": 10,
+          "distinctColors": 5
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          15,
+          16,
+          18,
+          20,
+          26,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/compare",
+      "route": "/compare",
+      "theme": "paper",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/compare",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 118,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 115,
+          "elements": 189,
+          "distinctFontSizes": 10,
+          "distinctColors": 5
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          26,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/timeline",
+      "route": "/timeline",
+      "theme": "paper",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/timeline",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 111,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 111,
+          "elements": 235,
+          "distinctFontSizes": 9,
+          "distinctColors": 5
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/resources",
+      "route": "/resources",
+      "theme": "paper",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/resources",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 84,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 115,
+          "elements": 232,
+          "distinctFontSizes": 9,
+          "distinctColors": 4
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/ask",
+      "route": "/ask",
+      "theme": "paper",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/ask",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 92,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 46,
+          "elements": 64,
+          "distinctFontSizes": 8,
+          "distinctColors": 4
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/tracks/comprehensive-evaluation",
+      "route": "/tracks/comprehensive-evaluation",
+      "theme": "paper",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/tracks/comprehensive-evaluation",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 145,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 120,
+          "elements": 202,
+          "distinctFontSizes": 10,
+          "distinctColors": 6
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          20,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/",
+      "route": "/",
+      "theme": "terminal",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 129,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 113,
+          "elements": 176,
+          "distinctFontSizes": 10,
+          "distinctColors": 5
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          15,
+          16,
+          18,
+          20,
+          26,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/compare",
+      "route": "/compare",
+      "theme": "terminal",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/compare",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 118,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 115,
+          "elements": 189,
+          "distinctFontSizes": 10,
+          "distinctColors": 5
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          26,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/timeline",
+      "route": "/timeline",
+      "theme": "terminal",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/timeline",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 111,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 111,
+          "elements": 235,
+          "distinctFontSizes": 9,
+          "distinctColors": 5
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/resources",
+      "route": "/resources",
+      "theme": "terminal",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/resources",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 84,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 115,
+          "elements": 232,
+          "distinctFontSizes": 9,
+          "distinctColors": 4
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          34,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/ask",
+      "route": "/ask",
+      "theme": "terminal",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/ask",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 92,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 46,
+          "elements": 64,
+          "distinctFontSizes": 8,
+          "distinctColors": 4
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    },
+    {
+      "url": "http://127.0.0.1:3300/tracks/comprehensive-evaluation",
+      "route": "/tracks/comprehensive-evaluation",
+      "theme": "terminal",
+      "width": 1440,
+      "audit": {
+        "url": "http://127.0.0.1:3300/tracks/comprehensive-evaluation",
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "doc": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "tiny": [],
+        "contrast": [],
+        "gradients": [],
+        "blur": [],
+        "backdrop": [],
+        "softShadow": [],
+        "radius": [],
+        "tap": [],
+        "clipped": [],
+        "lineHeight": [],
+        "lineLength": [
+          {
+            "sel": "main#main > div.d3-page.ed-page > aside.d3-aside-note.ed-note > p.d3-small",
+            "perLine": 145,
+            "limit": 60,
+            "lines": 1,
+            "w": 1270,
+            "fs": 12
+          }
+        ],
+        "overlap": [],
+        "counts": {
+          "textNodes": 120,
+          "elements": 202,
+          "distinctFontSizes": 10,
+          "distinctColors": 6
+        },
+        "fontSizes": [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          20,
+          74.9
+        ],
+        "overflowX": 0
+      },
+      "fonts": {
+        "status": "loaded",
+        "serif": true,
+        "sans": true,
+        "narrow": true,
+        "mono": true
+      },
+      "controls": [],
+      "errors": [],
+      "shot": null
+    }
+  ]
+}

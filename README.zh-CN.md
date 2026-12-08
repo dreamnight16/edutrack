@@ -6,12 +6,12 @@
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![DNDL](https://img.shields.io/badge/DNDL-2.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
+[![DNDL](https://img.shields.io/badge/DNDL-3.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
 [![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18)](https://vitest.dev/)
 
 ![世界线首页，1440×900](docs/screenshots/home-1440.png)
 
-*首页生产构建，1440×900，2026-12-07 由本仓库代码构建并截图。*
+*首页生产构建，1440×900，2026-12-08 由本仓库代码构建并截图。*
 
 ## 已经实现的部分
 
@@ -48,15 +48,19 @@
 | --- | --- |
 | ![资源空态，390×844](docs/screenshots/resources-empty-390.png) | ![404 页，390×844](docs/screenshots/not-found-390.png) |
 
-更多截图：[移动端首页](docs/screenshots/home-390.png)、[资源库](docs/screenshots/resources-1440.png)、[时间线](docs/screenshots/timeline-1440.png)、[时间线抽屉](docs/screenshots/drawer-1440.png)、[移动端对比](docs/screenshots/compare-390.png)。
+更多截图：[移动端首页](docs/screenshots/home-390.png)、[资源库](docs/screenshots/resources-1440.png)、[时间线](docs/screenshots/timeline-1440.png)、[时间线抽屉](docs/screenshots/drawer-1440.png)、[移动端对比](docs/screenshots/compare-390.png)、[终端主题首页](docs/screenshots/home-1440-terminal.png)、[终端主题时间线](docs/screenshots/timeline-1440-terminal.png)。
 
 ## 设计
 
-界面使用 DNDL 2.0（DreamNight Design Language）。上游文件按字节放在 public/vendor/dndl 下，VERSION 固定实现版本 2.0.1、上游修订 e5327c9。产品 CSS 只消费 token，不就地改 token 数值。
+界面使用 DNDL 3.0（Precision Paper）。固定层按字节放在 `public/vendor/dndl3/`（`tokens.css`、`dndl.css`、`js/dndl.js` 与 `assets/fonts/`），来自 dreamnight-design 提交 3c4937b（3.0.0-rc.1）。产品 CSS 只消费 `var(--d3-*)` Token，不就地改数值。迁移决策与偏离项记录在 [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md)。
+
+![终端主题首页](docs/screenshots/home-1440-terminal.png)
+
+*同一构建的终端主题：固定层翻转画布与墨色，不改变构图。*
 
 页面的对象模型记录在 [docs/dndl-object-map.md](docs/dndl-object-map.md)：Track、ResourceEntry、GlobalTimelineNode、Query、Comparison，以及它们的属性、关系、动作和空间规则。
 
-弱化文字 #696373 在页面底色上的对比度是 4.81:1，在卡片上是 5.46:1（sRGB 公式）。分类色由色块或卡片边线承担，不再用 9px 彩色小字承担分类信息。时间线抽屉可用键盘操作：Enter 打开，焦点进入标题；Esc 关闭并把焦点还给触发行。
+外壳由 rail、顶栏和页列组成。标题用宋体，正文与控件用无衬线，计数用窄体，日期与标识用等宽。圆角为 0，控件高 28/32/40/48，青色只标状态。时间线抽屉可用键盘操作：Enter 打开，焦点进入标题；Esc 关闭并把焦点还给触发行。下图是同一构建的终端主题。
 
 ## 技术栈
 
@@ -66,7 +70,7 @@
 | 界面 | React 18、TypeScript 5.5、Tailwind CSS 3.4、lucide-react 0.400 |
 | 测试 | Vitest 1.6 |
 | 数据 | src/data 下的静态 JSON；无数据库、API 或运行时抓取 |
-| 设计 | 仓库内固定的 DNDL 2.0 CSS/JS 与 tokens |
+| 设计 | 仓库内固定的 DNDL 3.0 固定层（tokens、CSS、JS、字体） |
 
 ## 本地运行
 
@@ -91,15 +95,15 @@
 
 ## 验证结果
 
-2026-12-07 在本地 Windows 工作副本上执行。以下是本地结果，不是 CI 或部署结果。
+2026-12-08 在本地 Windows 工作副本上执行。受 F: 盘安装停滞与宿主沙箱子进程限制，构建、类型和测试命令在 C: 镜像副本中执行；镜像源码与本仓库一致。以下是本地结果，不是 CI 或部署结果。
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 单元测试 | npm test | 4 个文件、32 个测试通过，退出码 0 |
-| 类型检查 | npm run typecheck | 退出码 0 |
-| 生产构建 | npm run build | 生成 9 个页面，退出码 0 |
-| 1440 与 390 布局 | Playwright + Edge，生产服务器 | 7 条路由 × 2 个宽度，14 次检查的文档宽度都等于视口宽度，无横向溢出 |
-| 控制台 | Playwright | 被检查路由无 console error、无失败响应 |
+| 单元测试 | Vitest 1.6（预编译测试） | 4 个文件、32 个测试通过，退出码 0 |
+| 类型检查 | `tsc --noEmit` | 退出码 0 |
+| 生产构建 | `next build` | 生成 9 个页面，退出码 0 |
+| 视觉审计 | `dndl3_audit.mjs` + Edge，生产服务器 | 1440 下 12 个路由/主题组合、390 下 12 个：0 违规；未知赛道的 404 页由应用渲染并单独截图 |
+| 控制台 | 审计脚本 | 被检查路由无 console error |
 | 键盘抽屉 | Playwright | Enter 打开对话框，焦点进入标题；Esc 关闭，焦点回到时间线行 |
 
 ## 限制
@@ -117,8 +121,8 @@
     src/components/          layout、home、resources、timeline、track、ask、shared
     src/data/                三个赛道文件、资源索引、时间线索引
     src/lib/                 数据加载、赛道视图合并、查找、主题
-    public/vendor/dndl/      固定版本的 DNDL 2.0 CSS、JS、tokens、字体、VERSION
-    docs/                    对象表与截图
+    public/vendor/dndl3/     固定版本的 DNDL 3.0 tokens、CSS、JS、字体
+    docs/                    对象表、迁移决策与截图
     docs/screenshots/        本 README 使用的生产构建截图
 
 ## 相关项目

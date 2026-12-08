@@ -6,14 +6,11 @@ interface TagBadgeProps {
   markLabel?: string;
 }
 
-/** A small label that sits on paper, not on a colour field. */
 export function TagBadge({ label, mark, markLabel }: TagBadgeProps) {
   return (
-    <span className="d-chip ed-tag">
-      {mark ? (
-        <span aria-hidden="true">{mark}</span>
-      ) : null}
-      {markLabel ? <span className="sr-only">{markLabel}</span> : null}
+    <span className="d3-badge ed-tag">
+      {mark ? <span aria-hidden="true">{mark}</span> : null}
+      {markLabel ? <span className="d3-sr-only">{markLabel}</span> : null}
       {label}
     </span>
   );

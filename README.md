@@ -6,12 +6,12 @@ Worldline shows three admission routes used by Chinese high-school students: the
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![DNDL](https://img.shields.io/badge/DNDL-2.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
+[![DNDL](https://img.shields.io/badge/DNDL-3.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
 [![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18)](https://vitest.dev/)
 
 ![Worldline home page at 1440×900](docs/screenshots/home-1440.png)
 
-*Production build of the home page at 1440×900, captured from this repository on 2026-12-07. The site interface is in Simplified Chinese.*
+*Production build of the home page at 1440×900, captured from this repository on 2026-12-08. The site interface is in Simplified Chinese.*
 
 ## What is implemented
 
@@ -48,15 +48,19 @@ The Strong Foundation overview says the plan is offered by 39 Double First-Class
 | --- | --- |
 | ![Empty resource state at 390×844](docs/screenshots/resources-empty-390.png) | ![404 page at 390×844](docs/screenshots/not-found-390.png) |
 
-More captures: [mobile home](docs/screenshots/home-390.png), [resource library](docs/screenshots/resources-1440.png), [timeline](docs/screenshots/timeline-1440.png), [timeline drawer](docs/screenshots/drawer-1440.png), [mobile comparison](docs/screenshots/compare-390.png).
+More captures: [mobile home](docs/screenshots/home-390.png), [resource library](docs/screenshots/resources-1440.png), [timeline](docs/screenshots/timeline-1440.png), [timeline drawer](docs/screenshots/drawer-1440.png), [mobile comparison](docs/screenshots/compare-390.png), [home in terminal theme](docs/screenshots/home-1440-terminal.png), [timeline in terminal theme](docs/screenshots/timeline-1440-terminal.png).
 
 ## Design
 
-The interface uses DNDL 2.0 (DreamNight Design Language). Upstream files are vendored byte-for-byte under public/vendor/dndl with a VERSION file pinning implementation 2.0.1 at upstream revision e5327c9. Product CSS consumes the tokens; it does not edit token values.
+The interface uses DNDL 3.0 (Precision Paper). The fixed layer is vendored byte-for-byte under `public/vendor/dndl3/` (`tokens.css`, `dndl.css`, `js/dndl.js` and `assets/fonts/`) from dreamnight-design revision 3c4937b (3.0.0-rc.1). Product CSS consumes only `var(--d3-*)` tokens; it never edits token values. Migration decisions and deviations are recorded in [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md).
+
+![Home page in terminal theme](docs/screenshots/home-1440-terminal.png)
+
+*The same build in the terminal theme: the fixed layer flips surfaces and ink, not the composition.*
 
 The object model for the pages is recorded in [docs/dndl-object-map.md](docs/dndl-object-map.md): Track, ResourceEntry, GlobalTimelineNode, Query and Comparison, with their attributes, relations, actions and spatial rules.
 
-Muted text (#696373) measures 4.81:1 on the page field and 5.46:1 on cards, using the sRGB contrast formula. Category colour is carried by a marker or card edge, not by 9 px coloured text. The timeline drawer is keyboard operable: Enter opens it, Escape closes it and returns focus to the row.
+The shell is a rail, a top bar and a page column. Titles use the serif role, body and controls the sans role, counts the narrow role and dates or identifiers the mono role. Radii are 0, controls are 28/32/40/48 px high, and signal colour marks state rather than decoration. The timeline drawer is keyboard operable: Enter opens it, Escape closes it and returns focus to the row. The paper and terminal themes are shown below.
 
 ## Tech stack
 
@@ -66,7 +70,7 @@ Muted text (#696373) measures 4.81:1 on the page field and 5.46:1 on cards, usin
 | UI | React 18, TypeScript 5.5, Tailwind CSS 3.4, lucide-react 0.400 |
 | Tests | Vitest 1.6 |
 | Data | Static JSON under src/data; no database, API or runtime scraping |
-| Design | Vendored DNDL 2.0 CSS/JS and tokens |
+| Design | Vendored DNDL 3.0 fixed layer (tokens, CSS, JS, fonts) |
 
 ## Run locally
 
@@ -91,15 +95,15 @@ Checks:
 
 ## Verification
 
-Run on 2026-12-07 in a local Windows checkout. These are local results, not CI or deployment results.
+Run on 2026-12-08 in a local Windows checkout. Build, type and test commands were executed in a C: working copy because the F: drive stalled during `npm install` and the host sandbox blocks child-process pipes; the mirror sources match this repository. Results are local, not CI or deployment results.
 
 | Check | Command | Result |
 |---|---|---|
-| Unit tests | npm test | 4 files, 32 tests passed, exit 0 |
-| Types | npm run typecheck | exit 0 |
-| Production build | npm run build | 9 pages generated, exit 0 |
-| Layout at 1440 and 390 | Playwright with Edge, production server | 7 routes × 2 widths, document width equals viewport width on all 14; no horizontal overflow |
-| Console | Playwright | No console errors or failed responses on the audited routes |
+| Unit tests | Vitest 1.6 on precompiled tests | 4 files, 32 tests passed, exit 0 |
+| Types | `tsc --noEmit` | exit 0 |
+| Production build | `next build` | 9 pages generated, exit 0 |
+| Visual audit | `dndl3_audit.mjs`, Edge, production server | 12 route/theme combinations at 1440 and 12 at 390: 0 violations; the unknown-track 404 page is rendered by the app and captured separately |
+| Console | Audit script | No console errors on the audited routes |
 | Keyboard drawer | Playwright | Enter opens the dialog, focus moves to its title; Escape closes it and returns focus to the timeline row |
 
 ## Limits
@@ -117,8 +121,8 @@ Run on 2026-12-07 in a local Windows checkout. These are local results, not CI o
     src/components/          layout, home, resources, timeline, track, ask, shared
     src/data/                three track files, resource index, timeline index
     src/lib/                 data loading, track view merging, lookup, theme
-    public/vendor/dndl/      pinned DNDL 2.0 CSS, JS, tokens, fonts, VERSION
-    docs/                    object map and captured screenshots
+    public/vendor/dndl3/     pinned DNDL 3.0 tokens, CSS, JS, fonts
+    docs/                    object map, migration decisions and captured screenshots
     docs/screenshots/        production-build captures used in this README
 
 ## Related projects

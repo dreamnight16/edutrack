@@ -11,10 +11,8 @@ export function TrackResources({ resources }: TrackResourcesProps) {
   return (
     <section className="ed-sec" aria-labelledby="track-resources">
       <div className="ed-sec__head">
-        <p className="d-kicker">04 / LIBRARY · 配套资源</p>
-        <h2 id="track-resources" className="d-h2">
-          {resources.length} 份材料
-        </h2>
+        <p className="d3-kicker">04 / LIBRARY · 配套资源</p>
+        <h2 id="track-resources">{resources.length} 份材料</h2>
       </div>
 
       <ul className="ed-reslist">
@@ -33,7 +31,7 @@ export function TrackResources({ resources }: TrackResourcesProps) {
                 <span className="ed-res__title">
                   {resource.name}
                   <ArrowUpRight size={15} aria-hidden="true" />
-                  <span className="sr-only">（在新窗口打开外部网站）</span>
+                  <span className="d3-sr-only">（在新窗口打开外部网站）</span>
                 </span>
                 <span className="ed-res__desc">{resource.description}</span>
                 {resource.type || resource.cost ? (

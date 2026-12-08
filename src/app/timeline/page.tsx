@@ -47,7 +47,7 @@ export default function TimelinePage() {
 
       <section className="ed-band ed-timeline-page" aria-labelledby="timeline-heading">
         <div className="ed-timeline-page__bar">
-          <h2 id="timeline-heading" className="d-kicker">
+          <h2 id="timeline-heading" className="d3-kicker">
             FILTER · 按年级筛选
           </h2>
           <GradeSelector selected={grade} onSelect={setGrade} counts={counts} />
@@ -59,7 +59,7 @@ export default function TimelinePage() {
             title="这个阶段还没有节点"
             description="时间线按年级逐段整理，目前只覆盖了其中的一部分。切回「全部」可以看到已经收录的节点。"
             action={
-              <button type="button" className="d-btn soft" onClick={() => setGrade('all')}>
+              <button type="button" className="d3-btn d3-btn--outline" onClick={() => setGrade('all')}>
                 查看全部节点 <span aria-hidden="true">→</span>
               </button>
             }

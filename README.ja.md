@@ -6,12 +6,12 @@
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![DNDL](https://img.shields.io/badge/DNDL-2.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
+[![DNDL](https://img.shields.io/badge/DNDL-3.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
 [![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18)](https://vitest.dev/)
 
 ![世界線のホームページ、1440×900](docs/screenshots/home-1440.png)
 
-*このリポジトリのコードによる本番ビルドのホームページ、1440×900。2026-12-07 に撮影。画面の文言は簡体字中国語です。*
+*このリポジトリのコードによる本番ビルドのホームページ、1440×900。2026-12-08 に撮影。画面の文言は簡体字中国語です。*
 
 ## 実装されているもの
 
@@ -48,15 +48,19 @@
 | --- | --- |
 | ![リソースの空状態、390×844](docs/screenshots/resources-empty-390.png) | ![404ページ、390×844](docs/screenshots/not-found-390.png) |
 
-その他の画面：[モバイルのホーム](docs/screenshots/home-390.png)、[リソース一覧](docs/screenshots/resources-1440.png)、[タイムライン](docs/screenshots/timeline-1440.png)、[タイムラインのドロワー](docs/screenshots/drawer-1440.png)、[モバイルの比較](docs/screenshots/compare-390.png)。
+その他の画面：[モバイルのホーム](docs/screenshots/home-390.png)、[リソース一覧](docs/screenshots/resources-1440.png)、[タイムライン](docs/screenshots/timeline-1440.png)、[タイムラインのドロワー](docs/screenshots/drawer-1440.png)、[モバイルの比較](docs/screenshots/compare-390.png)、[ターミナルテーマのホーム](docs/screenshots/home-1440-terminal.png)、[ターミナルテーマのタイムライン](docs/screenshots/timeline-1440-terminal.png)。
 
 ## デザイン
 
-画面は DNDL 2.0（DreamNight Design Language）を使います。上流のファイルは public/vendor/dndl にバイト単位でそのまま置き、VERSION で実装 2.0.1、上流リビジョン e5327c9 を固定しています。プロダクト側の CSS はトークンを消費するだけで、トークンの値は書き換えません。
+画面は DNDL 3.0（Precision Paper）を使います。固定層は `public/vendor/dndl3/`（`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/fonts/`）にバイト単位でそのまま置き、dreamnight-design のコミット 3c4937b（3.0.0-rc.1）に対応します。プロダクト側の CSS は `var(--d3-*)` トークンを消費するだけで、値は書き換えません。移行の決定と逸脱は [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md) に記録しています。
+
+![ターミナルテーマのホーム](docs/screenshots/home-1440-terminal.png)
+
+*同じビルドのターミナルテーマ。固定層が背景と文字色を反転させ、構成は変えません。*
 
 ページのオブジェクトモデルは [docs/dndl-object-map.md](docs/dndl-object-map.md) に記録しています。Track、ResourceEntry、GlobalTimelineNode、Query、Comparison と、それぞれの属性、関係、操作、空間のルールです。
 
-補助文字 #696373 のコントラスト比は、ページ背景で 4.81:1、カード上で 5.46:1 です（sRGB の式で計算）。分類色は色の付いたマーカーやカードの辺で示し、9px の色付き小文字には依存しません。タイムラインのドロワーはキーボードで操作できます。Enter で開いてフォーカスが見出しに移り、Esc で閉じて元の行にフォーカスが戻ります。
+シェルはレール、トップバー、ページ列で構成します。見出しは宋体、本文と操作部品はサンセリフ、数値は窄体、日付と識別子は等幅です。角丸は 0、操作部品の高さは 28/32/40/48、シアンは状態だけに使います。タイムラインのドロワーはキーボードで操作できます。Enter で開いてフォーカスが見出しに移り、Esc で閉じて元の行にフォーカスが戻ります。
 
 ## 技術スタック
 
@@ -66,7 +70,7 @@
 | UI | React 18、TypeScript 5.5、Tailwind CSS 3.4、lucide-react 0.400 |
 | テスト | Vitest 1.6 |
 | データ | src/data の静的 JSON。データベース、API、実行時のスクレイピングなし |
-| デザイン | リポジトリに固定した DNDL 2.0 の CSS/JS と tokens |
+| デザイン | リポジトリに固定した DNDL 3.0 固定層（tokens、CSS、JS、フォント） |
 
 ## ローカルで動かす
 
@@ -91,15 +95,15 @@ Node.js 18.17 以降と npm が必要です。
 
 ## 検証結果
 
-2026-12-07 にローカルの Windows 作業コピーで実行しました。以下はローカルの結果で、CI やデプロイの結果ではありません。
+2026-12-08 にローカルの Windows 作業コピーで実行しました。F: ドライブのインストール停滞とホストサンドボックスの子プロセス制限のため、ビルド、型、テストのコマンドは C: のミラーコピーで実行しています。ミラーのソースはこのリポジトリと一致します。以下はローカルの結果で、CI やデプロイの結果ではありません。
 
 | 確認 | コマンド | 結果 |
 |---|---|---|
-| 単体テスト | npm test | 4ファイル、32テスト合格、終了コード 0 |
-| 型チェック | npm run typecheck | 終了コード 0 |
-| 本番ビルド | npm run build | 9ページを生成、終了コード 0 |
-| 1440 と 390 のレイアウト | Playwright + Edge、本番サーバー | 7ルート × 2幅の14回すべてで document 幅が viewport 幅と一致し、横スクロールなし |
-| コンソール | Playwright | 確認したルートで console error と失敗レスポンスなし |
+| 単体テスト | Vitest 1.6（プリコンパイル済みテスト） | 4ファイル、32テスト合格、終了コード 0 |
+| 型チェック | `tsc --noEmit` | 終了コード 0 |
+| 本番ビルド | `next build` | 9ページを生成、終了コード 0 |
+| 視覚監査 | `dndl3_audit.mjs` + Edge、本番サーバー | 1440 で12、390 で12のルート/テーマ組み合わせ：違反0。未知ルートの404ページはアプリが描画し、別途撮影 |
+| コンソール | 監査スクリプト | 確認したルートで console error なし |
 | キーボードのドロワー | Playwright | Enter でダイアログが開き見出しにフォーカス、Esc で閉じてタイムラインの行にフォーカスが戻る |
 
 ## 制限
@@ -117,8 +121,8 @@ Node.js 18.17 以降と npm が必要です。
     src/components/          layout、home、resources、timeline、track、ask、shared
     src/data/                3つのルートファイル、リソース索引、タイムライン索引
     src/lib/                 データ読み込み、ルート表示の合成、検索、テーマ
-    public/vendor/dndl/      固定版の DNDL 2.0 CSS、JS、tokens、フォント、VERSION
-    docs/                    オブジェクト表とスクリーンショット
+    public/vendor/dndl3/     固定版の DNDL 3.0 tokens、CSS、JS、フォント
+    docs/                    オブジェクト表、移行の決定、スクリーンショット
     docs/screenshots/        この README で使う本番ビルドのスクリーンショット
 
 ## 関連プロジェクト

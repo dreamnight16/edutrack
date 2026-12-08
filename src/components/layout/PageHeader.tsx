@@ -1,7 +1,6 @@
-import type { CategoryTone } from '@/lib/theme';
-import { toneClass } from '@/lib/theme';
+import type { ReactNode } from "react";
 
-export interface PageFact {
+interface PageHeaderFact {
   label: string;
   value: string;
 }
@@ -10,45 +9,40 @@ interface PageHeaderProps {
   kicker: string;
   title: string;
   lead?: string;
-  tone: CategoryTone;
-  /** Short plate code shown at the top right, for example PLATE 03. */
+  /** Kept for the dossier's data attribute; DNDL 3.0 identity comes from layout, not a second palette. */
+  tone?: string;
   plate?: string;
-  facts?: PageFact[];
-  /** Interactive content that belongs under the page statement. */
-  children?: React.ReactNode;
+  facts?: PageHeaderFact[];
+  children?: ReactNode;
 }
 
-/**
- * A page opens as a printed plate: kicker, title and the numbers that describe
- * the whole page, separated by a rule from the working area below.
- */
-export function PageHeader({ kicker, title, lead, tone, plate, facts, children }: PageHeaderProps) {
+export function PageHeader({
+  kicker,
+  title,
+  lead,
+  tone,
+  plate,
+  facts,
+  children,
+}: PageHeaderProps) {
   return (
-    <header className={`ed-pagehead ${toneClass(tone)}`}>
-      <div className="ed-pagehead__line">
-        <p className="d-kicker">{kicker}</p>
-        <span className="ed-pagehead__plate" aria-hidden="true">
-          {plate ?? 'PLATE / ATLAS'}
-        </span>
-      </div>
-
-      <div className="d-head ed-pagehead__head">
-        <div className="ed-pagehead__text">
-          <h1 className="d-title ed-pagehead__title">{title}</h1>
-          {lead ? <p className="ed-lead">{lead}</p> : null}
-        </div>
-        {facts && facts.length > 0 ? (
-          <dl className="ed-facts">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-      </div>
-
+    <header className="d3-page-head ed-pagehead" data-tone={tone}>
+      <p className="d3-kicker">
+        {plate ? <span className="d3-badge ed-pagehead__plate">{plate}</span> : null}
+        {kicker}
+      </p>
+      <h1 className="d3-page-title">{title}</h1>
+      {lead ? <p className="d3-lede d3-page-lede">{lead}</p> : null}
+      {facts && facts.length > 0 ? (
+        <dl className="d3-page-meta">
+          {facts.map((fact) => (
+            <div className="d3-page-meta__item" key={fact.label}>
+              <dt className="d3-page-meta__label">{fact.label}</dt>
+              <dd className="d3-page-meta__value">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       {children}
     </header>
   );
