@@ -1,6 +1,6 @@
 # 页面对象表
 
-实现依据：`dreamnight-design` 的 DNDL 2.0（vendor 记录在 `public/vendor/dndl/VERSION`），token 唯一来源是 `public/vendor/dndl/tokens.json`。页面通过 `html[data-product="lab"]` 取 lab 配色，通过 `data-expression="expressive"` 取表达档位；没有在本仓库复制或手改 token 值。
+实现依据：`dreamnight-design` 的 DNDL 3.0（Precision Paper）。固定层为 `public/vendor/dndl3/{tokens.css,dndl.css,js/dndl.js}` 与 `assets/fonts`，页面通过 `html[data-theme="paper"|"terminal"]` 与语义 `--d3-*` Token 消费；没有在本仓库复制或手改固定层数值。
 
 本文记录页面实际消费的对象。数据来自 `src/data` 静态文件，对象之间没有写操作，也没有远程请求。
 
@@ -50,10 +50,10 @@
 
 ## 空间
 
-- 桌面：左侧 `d-rail` 固定导航（84px），顶部 `d-top` 显示路径与静态版本；内容在 `d-page`，最大 1600px。
-- 移动（≤640px）：左侧导航变为底部固定导航；主内容单列，facts 两列，对照卡与档案栏堆叠。
+- 桌面：56px 左侧 `d3-rail` + 56px `d3-topbar`，内容在 `d3-page`，容器 1440px。
+- 移动（≤520px）：保持同一信息顺序与单列，facts 收为一列，对照卡与档案栏堆叠；不引入第二套导航，不产生横向溢出。
 - 页面主体只保留一个 `main`；区块以 `ed-band` 分隔，抽屉是覆盖层，不把第二份正文塞进背景。
-- 动效只用于进入和 hover；`prefers-reduced-motion` 下移除过渡。无渐变、玻璃、模糊或内高光。
+- 动效只解释状态与 hover；`js/dndl.js` 在 `prefers-reduced-motion` 下移除位移。无渐变、玻璃、模糊或内高光。
 
 ## 不在对象表里
 
