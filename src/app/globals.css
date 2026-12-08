@@ -203,6 +203,7 @@ body {
 
 .ed-link {
   display: inline-flex;
+  min-height: 24px;
   align-items: center;
   gap: 6px;
   color: var(--sys-ink);
@@ -250,7 +251,7 @@ body {
 
 .ed-note p {
   margin: 0;
-  max-width: 100ch;
+  max-width: 46ch;
 }
 
 .ed-note__mark {
