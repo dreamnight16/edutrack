@@ -79,7 +79,7 @@ body {
   writing-mode: vertical-rl;
   margin: 2px 0 12px;
   font-family: var(--type-mono);
-  font-size: 8px;
+  font-size: var(--text-meta);
   letter-spacing: 0.24em;
   color: var(--sys-muted);
 }
@@ -92,7 +92,7 @@ body {
 
 .ed-rail__v {
   font-family: var(--type-mono);
-  font-size: 8px;
+  font-size: var(--text-meta);
   color: var(--sys-muted);
 }
 
@@ -102,7 +102,7 @@ body {
 
 .ed-top__stamp {
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   letter-spacing: 0.1em;
   color: var(--sys-muted);
   white-space: nowrap;
@@ -232,7 +232,7 @@ body {
   border: 1px solid var(--sys-line-strong);
   border-radius: var(--shape-1);
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   color: var(--sys-muted);
   white-space: nowrap;
 }
@@ -275,7 +275,7 @@ body {
   margin-bottom: 26px;
   border-bottom: var(--ed-rule);
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   letter-spacing: 0.14em;
   color: var(--sys-muted);
 }
@@ -381,7 +381,7 @@ body {
   margin-left: 6px;
   padding: 0 3px;
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   color: var(--sys-muted);
   text-align: center;
 }
@@ -435,7 +435,7 @@ body {
 .ed-compare__meta {
   display: block;
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   letter-spacing: 0.1em;
   color: var(--sys-muted);
 }
@@ -538,7 +538,7 @@ body {
 
 .ed-pagehead__plate {
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   letter-spacing: 0.14em;
   color: var(--sys-muted);
 }
@@ -590,7 +590,7 @@ body {
 }
 
 .ed-compare__meta {
-  font-size: 9px;
+  font-size: var(--text-label);
   text-align: right;
 }
 
@@ -832,7 +832,7 @@ body {
 }
 
 .ed-tag {
-  font-size: 9px;
+  font-size: var(--text-label);
 }
 
 /* timeline */
@@ -921,7 +921,7 @@ body {
   display: block;
   margin-top: 4px;
   font-family: var(--type-body);
-  font-size: 9px;
+  font-size: var(--text-label);
   letter-spacing: 0.08em;
   color: var(--sys-muted);
 }
@@ -955,13 +955,13 @@ body {
 }
 
 .ed-tl__track {
-  font-size: 9px;
+  font-size: var(--text-label);
 }
 
 .ed-tl__cue {
   align-self: center;
   font-family: var(--type-mono);
-  font-size: 9px;
+  font-size: var(--text-label);
   color: var(--sys-muted);
   white-space: nowrap;
 }
@@ -1195,7 +1195,7 @@ body {
 
 .ed-related__when {
   margin: 0;
-  font-size: 9px;
+  font-size: var(--text-label);
   letter-spacing: 0.06em;
   color: var(--sys-muted);
 }
@@ -1636,4 +1636,21 @@ body {
   .ed-result {
     transition: none;
   }
+}
+
+/*
+ * The vendored DNDL stylesheet still sets 8-9px on its microtype classes.
+ * Raise those classes from the product layer instead of editing the vendored
+ * file, so the 10px type floor holds on every rendered surface.
+ */
+html body .d-rail .d-rbtn {
+  font-size: var(--text-meta);
+}
+
+html body .d-crumb,
+html body .d-mini,
+html body .d-stat span,
+html body .d-wordrail,
+html body .d-label {
+  font-size: var(--text-label);
 }
