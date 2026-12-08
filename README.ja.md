@@ -52,7 +52,7 @@
 
 ## デザイン
 
-画面は DNDL 2.0（DreamNight Design Language）を使います。上流のファイルは public/vendor/dndl にバイト単位でそのまま置き、VERSION で実装 2.0.0、上流リビジョン 72b8eb4 を固定しています。プロダクト側の CSS はトークンを消費するだけで、トークンの値は書き換えません。
+画面は DNDL 2.0（DreamNight Design Language）を使います。上流のファイルは public/vendor/dndl にバイト単位でそのまま置き、VERSION で実装 2.0.1、上流リビジョン e5327c9 を固定しています。プロダクト側の CSS はトークンを消費するだけで、トークンの値は書き換えません。
 
 ページのオブジェクトモデルは [docs/dndl-object-map.md](docs/dndl-object-map.md) に記録しています。Track、ResourceEntry、GlobalTimelineNode、Query、Comparison と、それぞれの属性、関係、操作、空間のルールです。
 

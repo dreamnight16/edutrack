@@ -52,7 +52,7 @@
 
 ## 设计
 
-界面使用 DNDL 2.0（DreamNight Design Language）。上游文件按字节放在 public/vendor/dndl 下，VERSION 固定实现版本 2.0.0、上游修订 72b8eb4。产品 CSS 只消费 token，不就地改 token 数值。
+界面使用 DNDL 2.0（DreamNight Design Language）。上游文件按字节放在 public/vendor/dndl 下，VERSION 固定实现版本 2.0.1、上游修订 e5327c9。产品 CSS 只消费 token，不就地改 token 数值。
 
 页面的对象模型记录在 [docs/dndl-object-map.md](docs/dndl-object-map.md)：Track、ResourceEntry、GlobalTimelineNode、Query、Comparison，以及它们的属性、关系、动作和空间规则。
 

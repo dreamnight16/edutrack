@@ -52,7 +52,7 @@ More captures: [mobile home](docs/screenshots/home-390.png), [resource library](
 
 ## Design
 
-The interface uses DNDL 2.0 (DreamNight Design Language). Upstream files are vendored byte-for-byte under public/vendor/dndl with a VERSION file pinning implementation 2.0.0 at upstream revision 72b8eb4. Product CSS consumes the tokens; it does not edit token values.
+The interface uses DNDL 2.0 (DreamNight Design Language). Upstream files are vendored byte-for-byte under public/vendor/dndl with a VERSION file pinning implementation 2.0.1 at upstream revision e5327c9. Product CSS consumes the tokens; it does not edit token values.
 
 The object model for the pages is recorded in [docs/dndl-object-map.md](docs/dndl-object-map.md): Track, ResourceEntry, GlobalTimelineNode, Query and Comparison, with their attributes, relations, actions and spatial rules.
 

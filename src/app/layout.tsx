@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" data-product="lab" data-expression="expressive">
       <head>
-        {/* DNDL 2.0.0 — vendored byte-for-byte, see public/vendor/dndl/VERSION. */}
+        {/* DNDL 2.0.1 — vendored byte-for-byte, see public/vendor/dndl/VERSION. */}
         <link rel="stylesheet" href="/vendor/dndl/css/dndl.css" />
         <script src="/vendor/dndl/js/dndl.js" defer />
       </head>

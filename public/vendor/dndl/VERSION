@@ -1,7 +1,7 @@
 DNDL (DreamNight Design Language)
-Implementation 2.0.0
+Implementation 2.0.1
 
-Source: https://github.com/dreamnight16/dreamnight-design @ 72b8eb4
+Source: https://github.com/dreamnight16/dreamnight-design @ e5327c9e7269f5fb16ae675ff42e0a8265836752
 License: MIT (see LICENSE)
 Files: css/dndl.css, js/dndl.js, tokens.json, assets/fonts/*
 
