@@ -1,9 +1,9 @@
 import type { Config } from 'tailwindcss';
 
-/*
- * Design tokens live in public/vendor/dndl3/tokens.css and are consumed through
- * the component classes in public/vendor/dndl3/dndl.css. Re-declaring them
- * as Tailwind colours would create a second source of truth.
+/**
+ * Tailwind stays available for future utility work, but all current styling
+ * lives in src/app/globals.css and consumes the vendored DNDL 4.0 tokens from
+ * public/vendor/dndl4/tokens.css.
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],

@@ -1,31 +1,33 @@
 import type { TrackCard } from '@/types';
 
-interface TrackOverviewProps {
-  track: TrackCard;
-}
-
-/**
- * The overview text ships with inline **emphasis** markers. They are rendered as
- * emphasis rather than leaked as literal asterisks, and the paragraph breaks in
- * the source string are preserved by .ed-prose.
- */
 function withEmphasis(text: string) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={index}>{part.slice(2, -2)}</strong>;
-    }
-    return <span key={index}>{part}</span>;
-  });
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : (
+      <span key={index}>{part}</span>
+    )
+  );
 }
 
-export function TrackOverview({ track }: TrackOverviewProps) {
+export function TrackOverview({ track }: { track: TrackCard }) {
+  const paragraphs = track.overview
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
   return (
-    <section className="ed-sec" aria-labelledby="track-overview">
-      <div className="ed-sec__head">
-        <p className="d3-kicker">01 / CONTEXT · 这是什么路</p>
-        <h2 id="track-overview">这条路怎么走</h2>
+    <section className="dndl-panel ed-prose-panel" aria-labelledby="track-overview-title">
+      <div className="dndl-panel__head">
+        <h2 id="track-overview-title" className="dndl-panel__title">
+          这条路怎么走
+        </h2>
       </div>
-      <div className="ed-prose">{withEmphasis(track.overview)}</div>
+      <div className="dndl-panel__body ed-prose">
+        {paragraphs.map((paragraph, index) => (
+          <p key={index}>{withEmphasis(paragraph)}</p>
+        ))}
+      </div>
     </section>
   );
 }

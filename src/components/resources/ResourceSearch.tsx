@@ -1,3 +1,5 @@
+import { Icon } from '@/components/shared/Icon';
+
 interface ResourceSearchProps {
   value: string;
   onChange: (value: string) => void;
@@ -5,19 +7,23 @@ interface ResourceSearchProps {
 
 export function ResourceSearch({ value, onChange }: ResourceSearchProps) {
   return (
-    <div className="d3-field">
-      <label htmlFor="resource-search" className="d3-label">
+    <div className="dndl-search ed-toolbar__search">
+      <label htmlFor="resource-search" className="dndl-sr-only">
         搜索资源
       </label>
+      <Icon name="search" className="dndl-search__icon" />
       <input
         id="resource-search"
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="按名称、说明或标签匹配"
-        className="d3-input"
+        className="dndl-input"
+        aria-describedby="resource-search-hint"
       />
-      <p className="d3-field__hint">只在本机资源库中匹配，不联网。</p>
+      <span id="resource-search-hint" className="dndl-sr-only">
+        只在本机资源库中匹配，不联网。
+      </span>
     </div>
   );
 }

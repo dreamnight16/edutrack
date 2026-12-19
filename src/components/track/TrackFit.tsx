@@ -1,41 +1,50 @@
 import type { TrackCard } from '@/types';
 
-interface TrackFitProps {
-  track: TrackCard;
-}
-
-/** Two panels with a solid heading and glyph; meaning is never carried by colour alone. */
-export function TrackFit({ track }: TrackFitProps) {
+export function TrackFit({ track }: { track: TrackCard }) {
   return (
-    <section className="ed-fit" aria-labelledby="track-fit">
-      <div className="ed-sec__head">
-        <p className="d3-kicker">03 / FIT · 适合与不适合</p>
-        <h2 id="track-fit">先把条件说清楚</h2>
+    <section aria-labelledby="track-fit-title">
+      <div className="ed-section-head">
+        <div className="ed-section-head__main">
+          <p className="ed-kicker">适合条件</p>
+          <h2 id="track-fit-title" className="ed-section-head__title">
+            先把条件说清楚
+          </h2>
+        </div>
       </div>
-
       <div className="ed-fit__grid">
-        <article className="ed-fit__panel ed-fit__panel--yes">
-          <h3 className="d3-kicker">适合你，如果</h3>
-          <ul>
-            {track.suitableFor.map((item) => (
-              <li key={item}>
-                <span aria-hidden="true">＋</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+        <article className="dndl-panel">
+          <div className="dndl-panel__head">
+            <h3 className="dndl-panel__title">适合你，如果</h3>
+          </div>
+          <div className="dndl-panel__body">
+            <ul className="ed-fitlist">
+              {track.suitableFor.map((item) => (
+                <li key={item}>
+                  <span className="ed-fitlist__mark" aria-hidden="true">
+                    ＋
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </article>
-
-        <article className="ed-fit__panel ed-fit__panel--no">
-          <h3 className="d3-kicker">不适合你，如果</h3>
-          <ul>
-            {track.notSuitableFor.map((item) => (
-              <li key={item}>
-                <span aria-hidden="true">−</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+        <article className="dndl-panel">
+          <div className="dndl-panel__head">
+            <h3 className="dndl-panel__title">不适合你，如果</h3>
+          </div>
+          <div className="dndl-panel__body">
+            <ul className="ed-fitlist ed-fitlist--no">
+              {track.notSuitableFor.map((item) => (
+                <li key={item}>
+                  <span className="ed-fitlist__mark" aria-hidden="true">
+                    −
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </article>
       </div>
     </section>

@@ -1,87 +1,87 @@
-**Language:** [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
+**Language / Language:** [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
 # Worldline (世界线) — Three recorded paths into university
 
-Worldline shows three admission routes used by Chinese high-school students: the informatics olympiad, the Strong Foundation Plan and comprehensive evaluation. Each route is presented as a timeline, a resource list and a set of fit conditions. Every number on the site is computed from the five JSON files in this repository; nothing is fetched at runtime.
+Worldline shows three routes Chinese high-school students actually take: informatics olympiad, the Strong Foundation Plan, and comprehensive-evaluation admissions. Each route lists its timeline, resources and fit conditions. Every number on the site is calculated from the five JSON files in this repository; nothing is fetched at runtime.
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![DNDL](https://img.shields.io/badge/DNDL-3.0-4238FF)](https://github.com/dreamnight16/dreamnight-design)
-[![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18)](https://vitest.dev/)
+[![DNDL](https://img.shields.io/badge/DNDL-4.0-0098DC)](https://github.com/dreamnight16/dreamnight-design)
+[![Tests](https://img.shields.io/badge/tests-Vitest-17764D)](https://vitest.dev/)
 
-![Worldline home page at 1440×900](docs/screenshots/home-1440.png)
+![Worldline home page at 1440×900](docs/screenshots/dndl4/home-1440.png)
 
-*Production build of the home page at 1440×900, captured from this repository on 2026-12-08. The site interface is in Simplified Chinese.*
+*Home page from the production build, 1440×900, captured from this repository on 2026-12-19.*
 
 ## What is implemented
 
-- Three tracks: informatics olympiad (competition), Strong Foundation Plan (admissions) and comprehensive evaluation (admissions).
-- Eight curated resources with type, cost, URL and the track they belong to.
+- Three tracks: informatics olympiad (competition), Strong Foundation Plan (admissions), comprehensive-evaluation admissions (admissions).
+- Eight resources with type, cost, link and the tracks they serve.
 - Eleven timeline nodes across six grade periods, filterable by grade.
-- A comparison page that places the three tracks on the same fields; it reports 0 structured institution records and 0 major records because the dataset contains none.
-- A local lookup page. It matches typed keywords against the bundled track and resource text in the browser. No model, API key or network request is involved.
-- A 404 page and an empty state for a search with no matches.
+- A comparison page that puts the three tracks on the same set of fields. It reports 0 structured institution records and 0 major fields because the data contains neither.
+- A lookup page that matches a sentence against the bundled track and resource text in the browser. No model, API key or network request.
+- A 404 page, plus empty states for filters and searches with no results.
 
 ## The data is deliberately small
 
-| Track | Type | Key nodes | Resources | What the data covers |
+| Track | Category | Key nodes | Resources | Coverage |
 |---|---|---|---|---|
-| Informatics olympiad (信息学竞赛) | Competition | 6 | 3 | CSP-J/S through NOI, with training and province notes |
-| Strong Foundation Plan (强基计划) | Admissions | 6 | 2 | Policy overview and application timeline |
-| Comprehensive evaluation (综合评价招生) | Admissions | 4 | 2 | School examples and application timeline |
+| Informatics olympiad | competition | 6 | 3 | CSP-J/S through NOI, with training and provincial differences |
+| Strong Foundation Plan | admissions | 6 | 2 | Policy overview and application timeline |
+| Comprehensive-evaluation admissions | admissions | 4 | 2 | Example universities and application timeline |
 
-Across the resource library: six resources are free, two are partly free, none are paid. By type there are three official sites, two tools, one article, one community and one course.
+The resource library has 6 free entries, 2 partly free and 0 paid; by type there are 3 official, 2 tools, 1 article, 1 community and 1 course.
 
-The Strong Foundation overview says the plan is offered by 39 Double First-Class universities. That sentence is text from the source JSON; the repository has no list of those universities and no per-school data. The comparison page shows that absence as 0 rather than filling it in.
+The Resources column counts entries listed inside each track file. The comparison page also merges the library by URL, so informatics olympiad shows 4 there — the extra entry is AcWing.
+
+The Strong Foundation Plan overview says 39 Double First-Class universities recruit through the plan. That sentence is source text in the JSON; the repository has no list of the 39 universities and no per-university data. The comparison page shows the gap as 0 and does not invent institution or major fields.
 
 ## Screens and states
 
-![Comparison page at 1440×900](docs/screenshots/compare-1440.png)
+![Comparison page at 1440×900](docs/screenshots/dndl4/compare-1440.png)
 
-*Comparison page. Start, end, node count and resource cost are shown for the same fields on all three tracks.*
+*Comparison page: the three tracks share one set of fields covering start, end, node count and resource cost.*
 
-![Strong Foundation Plan detail page at 1440×900](docs/screenshots/track-strong-base-1440.png)
+![Strong Foundation Plan detail page at 1440×900](docs/screenshots/dndl4/track-strong-base-1440.png)
 
-*Track detail: context, six key nodes, fit and not-fit conditions, two resources and four shared timeline nodes.*
+*Track detail: overview, six key nodes, fit and non-fit lists, two resources and four shared timeline nodes.*
 
 | Mobile: no matching resources | Mobile: 404 |
 | --- | --- |
-| ![Empty resource state at 390×844](docs/screenshots/resources-empty-390.png) | ![404 page at 390×844](docs/screenshots/not-found-390.png) |
+| ![Empty resource state at 390×844](docs/screenshots/dndl4/resources-empty-390.png) | ![404 page at 390×844](docs/screenshots/dndl4/not-found-390.png) |
 
-More captures: [mobile home](docs/screenshots/home-390.png), [resource library](docs/screenshots/resources-1440.png), [timeline](docs/screenshots/timeline-1440.png), [timeline drawer](docs/screenshots/drawer-1440.png), [mobile comparison](docs/screenshots/compare-390.png), [home in terminal theme](docs/screenshots/home-1440-terminal.png), [timeline in terminal theme](docs/screenshots/timeline-1440-terminal.png).
+More captures: [mobile home](docs/screenshots/dndl4/home-390.png), [resource library](docs/screenshots/dndl4/resources-1440.png), [mobile resource library](docs/screenshots/dndl4/resources-390.png), [timeline](docs/screenshots/dndl4/timeline-1440.png), [timeline detail dialog](docs/screenshots/dndl4/timeline-dialog-1440.png), [mobile timeline](docs/screenshots/dndl4/timeline-390.png), [lookup](docs/screenshots/dndl4/ask-1440.png), [mobile lookup](docs/screenshots/dndl4/ask-390.png), [mobile comparison](docs/screenshots/dndl4/compare-390.png), [mobile navigation drawer](docs/screenshots/dndl4/nav-drawer-390.png).
 
 ## Design
 
-The interface uses DNDL 3.0 (Precision Paper). The fixed layer is vendored byte-for-byte under `public/vendor/dndl3/` (`tokens.css`, `dndl.css`, `js/dndl.js` and `assets/fonts/`) from dreamnight-design revision 3c4937b (3.0.0-rc.1). Product CSS consumes only `var(--d3-*)` tokens; it never edits token values. Migration decisions and deviations are recorded in [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md).
+The interface uses DNDL 4.0 (Arknights interface language). The fixed layer is vendored byte-for-byte under `public/vendor/dndl4/` (`tokens.css`, `dndl.css`, `js/dndl.js`, `assets/icons.svg`, `assets/mark.svg`, `assets/favicon.svg` and `assets/fonts/`) from dreamnight-design revision `44ae52b`. Product CSS consumes only `var(--dndl-*)` semantic tokens and never edits fixed-layer values. Migration decisions and deviations are recorded in [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md).
 
-![Home page in terminal theme](docs/screenshots/home-1440-terminal.png)
+The shell is an ink top bar with navigation and a mobile drawer, a paper page column, and an ink footer. The home page opens with an ink hero above a catalog of the three routes. Typography uses three roles: Noto Sans SC for Chinese text, Saira for Latin display and numerals, IBM Plex Mono for times, dates and metadata. Corners are square, shadows are removed, yellow is reserved for fills and status, and red only for errors. Icons come from the fixed-layer sprite.
 
-*The same build in the terminal theme: the fixed layer flips surfaces and ink, not the composition.*
+Pages keep their own compositions: a catalog with a filter rail for the resource library, an archive-style table for the comparison, a form panel for lookup, a timeline list with a native detail dialog, and a dossier grid for track pages. The timeline dialog and the mobile navigation drawer are native dialogs: Enter opens them, focus moves inside, Escape closes them and focus returns to the trigger.
 
-The object model for the pages is recorded in [docs/dndl-object-map.md](docs/dndl-object-map.md): Track, ResourceEntry, GlobalTimelineNode, Query and Comparison, with their attributes, relations, actions and spatial rules.
-
-The shell is a rail, a top bar and a page column. Titles use the serif role, body and controls the sans role, counts the narrow role and dates or identifiers the mono role. Radii are 0, controls are 28/32/40/48 px high, and signal colour marks state rather than decoration. The timeline drawer is keyboard operable: Enter opens it, Escape closes it and returns focus to the row. The paper and terminal themes are shown below.
+The object model is recorded in [docs/dndl-object-map.md](docs/dndl-object-map.md): Track, ResourceEntry, GlobalTimelineNode, Query and Comparison, with their attributes, relations, actions and spatial rules.
 
 ## Tech stack
 
 | Layer | Implementation |
 |---|---|
 | Framework | Next.js 14.2.35 (App Router) |
-| UI | React 18, TypeScript 5.5, Tailwind CSS 3.4, lucide-react 0.400 |
+| UI | React 18, TypeScript 5.5, Tailwind CSS 3.4 |
 | Tests | Vitest 1.6 |
-| Data | Static JSON under src/data; no database, API or runtime scraping |
-| Design | Vendored DNDL 3.0 fixed layer (tokens, CSS, JS, fonts) |
+| Data | Static JSON under `src/data`; no database, API or runtime fetching |
+| Design | Vendored DNDL 4.0 fixed layer (tokens, CSS, JS, icons, fonts) |
 
 ## Run locally
 
-Requirements: Node.js 18.17 or later and npm.
+Requires Node.js 18.17 or newer and npm.
 
     git clone https://github.com/dreamnight16/edutrack.git
     cd edutrack
     npm install
     npm run dev
 
-Open http://localhost:3000.
+Open http://localhost:3000 in a browser.
 
 Production build:
 
@@ -95,35 +95,36 @@ Checks:
 
 ## Verification
 
-Run on 2026-12-08 in a local Windows checkout. Build, type and test commands were executed in a C: working copy because the F: drive stalled during `npm install` and the host sandbox blocks child-process pipes; the mirror sources match this repository. Results are local, not CI or deployment results.
+Executed on 2026-12-19 on a local Windows working copy. Because npm install on the F: drive (exFAT) stalls, the commands and captures ran in a C: mirror at `C:\dev\edutrack-deps` whose source is synced with this repository; the F: working copy has no `node_modules`. These are local results, not CI or deployment results.
 
 | Check | Command | Result |
 |---|---|---|
-| Unit tests | Vitest 1.6 on precompiled tests | 4 files, 32 tests passed, exit 0 |
-| Types | `tsc --noEmit` | exit 0 |
-| Production build | `next build` | 9 pages generated, exit 0 |
-| Visual audit | `dndl3_audit.mjs`, Edge, production server | 12 route/theme combinations at 1440 and 12 at 390: 0 violations; the unknown-track 404 page is rendered by the app and captured separately |
-| Console | Audit script | No console errors on the audited routes |
-| Keyboard drawer | Playwright | Enter opens the dialog, focus moves to its title; Escape closes it and returns focus to the timeline row |
+| Unit tests | `npm test` (Vitest 1.6.1) | 4 files, 32 tests passed, exit 0 |
+| Type check | `npm run typecheck` (`tsc --noEmit`) | exit 0 |
+| Production build | `npm run build` (`next build`) | exit 0; 8 routes plus /icon.svg generated (9/9); shared First Load JS 87.3 kB |
+| DNDL 4.0 audit | `node F:/dev/tools/audit-dndl4.mjs F:/dev/repos/edutrack` | exit 0; 0 errors; 1 warning (historical old-DNDL entry under 0.3.0 in `CHANGELOG.md`, left unchanged) |
+| Runtime captures | `node F:/dev/tools/shot.mjs` against `next start` | 15 PNGs in `docs/screenshots/dndl4/`; fonts loaded, `failed=[]`, no horizontal page overflow at 1440 or 390; all from the final build |
+| Interactions | CDP script in headless Edge | 33 checks passed, 0 failed; 0 external requests; the only console errors are the intentional `/tracks/nope` 404 responses |
 
 ## Limits
 
-- The dataset is static. Adding a track or resource means editing JSON and rebuilding; there is no admin UI or ingestion pipeline.
-- Only three tracks are present. Art, sports, study abroad and vocational routes have no data, so those filters show empty states.
-- The 39-university sentence is not a structured school list. There are no institution or major records to query.
-- The interface is Simplified Chinese only. The other README languages describe the same software but do not change the UI.
-- Screenshots were taken with headless Chromium (Edge) at 1440×900 and 390×844. Safari, Firefox and physical mobile devices were not tested.
-- No deployment, analytics, user testing or load testing was performed.
+- The data is static. Adding a track or a resource means editing JSON and rebuilding; there is no backend or ingestion pipeline.
+- Only three tracks exist. Art, sport, study-abroad and vocational categories have no data and show an empty state when filtered.
+- The 39 Double First-Class universities are not a structured list; there are no institution records or major fields to query.
+- The interface is Simplified Chinese only. The other README languages describe the same software and do not change the interface language.
+- Screenshots use headless Chromium (Edge) at 1440×900 and 390×844; Safari, Firefox and real devices were not tested.
+- No deployment, analytics, user testing or load testing has been done.
+- There is no runtime theme switch: pages use the paper surface with fixed ink surfaces for the top bar, footer and home hero.
 
 ## Project layout
 
     src/app/                 routes: /, /compare, /resources, /timeline, /tracks/[id], /ask, not-found
     src/components/          layout, home, resources, timeline, track, ask, shared
     src/data/                three track files, resource index, timeline index
-    src/lib/                 data loading, track view merging, lookup, theme
-    public/vendor/dndl3/     pinned DNDL 3.0 tokens, CSS, JS, fonts
-    docs/                    object map, migration decisions and captured screenshots
-    docs/screenshots/        production-build captures used in this README
+    src/lib/                 data loading, track view merge, lookup, labels
+    public/vendor/dndl4/     pinned DNDL 4.0 tokens, CSS, JS, icons, fonts
+    docs/                    object map, migration decisions, screenshots
+    docs/screenshots/dndl4/  production-build captures used in this README
 
 ## Related projects
 

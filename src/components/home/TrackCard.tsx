@@ -1,61 +1,52 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { Icon } from '@/components/shared/Icon';
+import { byGradeThenMonth, categoryMeta, gradeLabel } from '@/lib/theme';
 import type { TrackCard as TrackCardData } from '@/types';
-import { byGradeThenMonth, categoryMeta, toneClass } from '@/lib/theme';
 
 interface TrackCardProps {
   track: TrackCardData;
-  /** Position in the current result, used for the catalog number. */
   index: number;
 }
 
-/**
- * A route row in the index: catalog number, name, its span across school years,
- * and how much material sits behind it. The whole row is one link, so the
- * pointer target and the keyboard target are the same.
- */
 export function TrackCard({ track, index }: TrackCardProps) {
   const meta = categoryMeta(track.category);
-  const ordered = [...track.keyNodes].sort(byGradeThenMonth);
-  const first = ordered[0];
-  const last = ordered[ordered.length - 1];
+  const sorted = [...track.keyNodes].sort(byGradeThenMonth);
+  const start = sorted[0];
+  const end = sorted[sorted.length - 1];
 
   return (
-    <Link href={'/tracks/' + track.id} className={'ed-route ' + toneClass(meta.tone)}>
-      <span className="ed-route__num" aria-hidden="true">
-        {String(index + 1).padStart(2, '0')}
-      </span>
-
-      <span className="ed-route__body">
-        <span className="ed-route__meta">
-          {meta.latin} / {meta.label}
+    <li>
+      <Link href={`/tracks/${track.id}`} className="dndl-card dndl-card--link ed-route">
+        <span className="ed-route__num" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
         </span>
-        <span className="ed-route__name">{track.name}</span>
-        <span className="ed-route__line">{track.oneLiner}</span>
-      </span>
-
-      <span className="ed-route__span">
-        <span>
-          <span className="ed-route__label">起点</span>
-          <b>{first ? first.grade + ' · ' + first.month + ' 月' : '未标注'}</b>
+        <span className="ed-route__body">
+          <span className="ed-route__head">
+            <span className="dndl-tag ed-tag">{meta.label}</span>
+            <span className="ed-route__name">{track.name}</span>
+          </span>
+          <span className="ed-route__line">{track.oneLiner}</span>
+          {start && end ? (
+            <span className="ed-route__span">
+              <span>
+                起点 {gradeLabel(start.grade)} · {start.month} 月
+              </span>
+              <span aria-hidden="true">→</span>
+              <span>
+                终点 {gradeLabel(end.grade)} · {end.month} 月
+              </span>
+            </span>
+          ) : null}
         </span>
-        <span aria-hidden="true">→</span>
-        <span>
-          <span className="ed-route__label">终点</span>
-          <b>{last ? last.grade + ' · ' + last.month + ' 月' : '未标注'}</b>
+        <span className="ed-route__side">
+          <span className="ed-route__count">
+            {track.keyNodes.length} 个节点
+            <br />
+            {track.resources.length} 份资源
+          </span>
+          <Icon name="arrow-up-right" className="ed-route__go" />
         </span>
-      </span>
-
-      <span className="ed-route__count">
-        <span>
-          <b>{track.keyNodes.length}</b> 节点
-        </span>
-        <span>
-          <b>{track.resources.length}</b> 资源
-        </span>
-      </span>
-
-      <ArrowUpRight className="ed-route__go" size={18} aria-hidden="true" />
-    </Link>
+      </Link>
+    </li>
   );
 }

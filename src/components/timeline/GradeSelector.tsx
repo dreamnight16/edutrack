@@ -3,27 +3,27 @@ import { getGrades } from '@/lib/timeline';
 interface GradeSelectorProps {
   selected: string;
   onSelect: (grade: string) => void;
-  /** Node count per grade, computed from the bundled timeline. */
   counts: Record<string, number>;
 }
 
 export function GradeSelector({ selected, onSelect, counts }: GradeSelectorProps) {
-  const options = [{ id: 'all', label: '全部' }].concat(
-    getGrades().map((grade) => ({ id: grade, label: grade }))
-  );
+  const options: { id: string; label: string }[] = [
+    { id: 'all', label: '全部' },
+    ...getGrades().map((grade) => ({ id: grade, label: grade })),
+  ];
 
   return (
-    <div className="ed-grades" role="group" aria-label="按年级筛选时间节点">
+    <div className="ed-chiprow" role="group" aria-label="按年级筛选时间节点">
       {options.map((option) => (
         <button
           key={option.id}
           type="button"
-          className={'d3-chip' + (selected === option.id ? ' is-active' : '')}
+          className="ed-chip"
           aria-pressed={selected === option.id}
           onClick={() => onSelect(option.id)}
         >
           <span>{option.label}</span>
-          <span className="ed-filter__count">{counts[option.id] ?? 0}</span>
+          <span className="ed-chip__count">{counts[option.id] ?? 0}</span>
         </button>
       ))}
     </div>

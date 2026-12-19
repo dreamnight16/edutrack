@@ -1,22 +1,17 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
-import type { GlobalTimelineNode } from '@/types';
+import { Icon } from '@/components/shared/Icon';
 import { getTrackById } from '@/lib/tracks';
 import { gradeLabel } from '@/lib/theme';
 import { STATIC_DATA_NOTE } from '@/lib/site';
+import type { GlobalTimelineNode } from '@/types';
 
 interface NodeDetailPanelProps {
   node: GlobalTimelineNode;
   onClose: () => void;
 }
 
-/**
- * Detail layer over the timeline, built on the native <dialog> so Esc, focus
- * containment and the backdrop come from the platform. The caller returns
- * focus to the row that opened it.
- */
 export function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -28,30 +23,35 @@ export function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps) {
   return (
     <dialog
       ref={dialogRef}
-      className="d3-dialog"
+      className="dndl-dialog"
       aria-labelledby="node-detail-title"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
+      onClose={onClose}
     >
-      <div className="d3-dialog__head">
+      <div className="dndl-dialog__head">
         <div>
-          <p className="d3-kicker">时间节点 · {gradeLabel(node.grade)}</p>
-          <h2 id="node-detail-title" className="d3-dialog__title">
+          <p className="dndl-kicker">时间节点 · {gradeLabel(node.grade)}</p>
+          <h2 id="node-detail-title" className="dndl-dialog__title">
             {node.event}
           </h2>
         </div>
-        <button type="button" className="d3-dialog__close" onClick={onClose} aria-label="关闭详情">
-          <X size={16} aria-hidden="true" />
+        <button
+          type="button"
+          className="dndl-btn dndl-btn--icon dndl-btn--sm"
+          onClick={onClose}
+          aria-label="关闭详情"
+        >
+          <Icon name="close" />
         </button>
       </div>
-
-      <div className="d3-dialog__body">
-        <dl className="d3-spec-list ed-defs">
+      <div className="dndl-dialog__body">
+        <dl className="dndl-kv ed-defs">
           <div>
             <dt>时间</dt>
-            <dd className="d3-mono">
+            <dd className="dndl-mono">
               {gradeLabel(node.grade)} · {node.month} 月
             </dd>
           </div>
@@ -69,24 +69,22 @@ export function NodeDetailPanel({ node, onClose }: NodeDetailPanelProps) {
           </div>
           <div>
             <dt>关联赛道</dt>
-            <dd className="ed-defs__chips">
+            <dd className="ed-tags">
               {node.tracks.map((trackId) => (
-                <span key={trackId} className="d3-chip">
+                <span key={trackId} className="dndl-tag ed-tag">
                   {getTrackById(trackId)?.name ?? trackId}
                 </span>
               ))}
             </dd>
           </div>
         </dl>
-
-        <p className="d3-small ed-drawer__note">
+        <p className="ed-dialog-note">
           {STATIC_DATA_NOTE}
-          {node.deadline ? ' 截止日期为题库中的静态标注，请以官方公告为准。' : ''}
+          {node.deadline ? ' 截止日期为静态标注，请以官方公告为准。' : ''}
         </p>
       </div>
-
-      <div className="d3-dialog__foot">
-        <button type="button" className="d3-btn d3-btn--outline" onClick={onClose}>
+      <div className="dndl-dialog__foot">
+        <button type="button" className="dndl-btn dndl-btn--outline" onClick={onClose}>
           关闭详情
         </button>
       </div>

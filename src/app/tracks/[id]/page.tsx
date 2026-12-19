@@ -7,9 +7,9 @@ import { TrackOverview } from '@/components/track/TrackOverview';
 import { TrackRelatedTimeline } from '@/components/track/TrackRelatedTimeline';
 import { TrackResources } from '@/components/track/TrackResources';
 import { TrackTimeline } from '@/components/track/TrackTimeline';
-import { categoryMeta } from '@/lib/theme';
-import { buildTrackResources, getTrackTimelineNodes } from '@/lib/trackView';
 import { getTrackById } from '@/lib/tracks';
+import { buildTrackResources, getTrackTimelineNodes } from '@/lib/trackView';
+import { categoryMeta } from '@/lib/theme';
 
 interface TrackPageProps {
   params: { id: string };
@@ -27,57 +27,61 @@ export default function TrackPage({ params }: TrackPageProps) {
 
   const meta = categoryMeta(track.category);
   const resources = buildTrackResources(track);
-  const relatedNodes = getTrackTimelineNodes(track.id);
+  const related = getTrackTimelineNodes(track.id);
 
   return (
     <>
-      <div className="ed-backrow">
+      <div className="ed-backstrip">
         <BackLink href="/" label="全部赛道" />
       </div>
-
-      <header className="d3-page-head ed-dossier">
-        <p className="d3-kicker">
-          {meta.latin} · {meta.label} · DOSSIER
-        </p>
-        <h1 className="d3-page-title ed-dossier__title">{track.name}</h1>
-        <p className="d3-lede d3-page-lede">{track.oneLiner}</p>
-        <dl className="d3-page-meta">
-          <div className="d3-page-meta__item">
-            <dt className="d3-page-meta__label">关键节点</dt>
-            <dd className="d3-page-meta__value">{track.keyNodes.length}</dd>
+      <header className="ed-head ed-dossier-head">
+        <div className="ed-head__inner">
+          <div className="ed-head__main">
+            <p className="ed-kicker">
+              {meta.label} · {meta.latin}
+            </p>
+            <h1 className="ed-head__title">{track.name}</h1>
+            <p className="ed-head__sub">{track.oneLiner}</p>
           </div>
-          <div className="d3-page-meta__item">
-            <dt className="d3-page-meta__label">配套资源</dt>
-            <dd className="d3-page-meta__value">{resources.length}</dd>
-          </div>
-          <div className="d3-page-meta__item">
-            <dt className="d3-page-meta__label">共享节点</dt>
-            <dd className="d3-page-meta__value">{relatedNodes.length}</dd>
-          </div>
-        </dl>
+          <dl className="ed-head__facts">
+            <div>
+              <dt>关键节点</dt>
+              <dd>{track.keyNodes.length}</dd>
+            </div>
+            <div>
+              <dt>配套资源</dt>
+              <dd>{resources.length}</dd>
+            </div>
+            <div>
+              <dt>共享节点</dt>
+              <dd>{related.length}</dd>
+            </div>
+          </dl>
+        </div>
       </header>
 
-      <div className="ed-dossier__grid">
-        <div className="ed-dossier__col-7">
-          <TrackOverview track={track} />
-        </div>
-        <div className="ed-dossier__col-5">
-          <TrackTimeline nodes={track.keyNodes} />
-        </div>
-        <div className="ed-dossier__col-12">
-          <TrackFit track={track} />
-        </div>
-        <div className="ed-dossier__col-7">
-          <TrackResources resources={resources} />
-        </div>
-        <div className="ed-dossier__col-5">
-          <TrackRelatedTimeline nodes={relatedNodes} />
+      <div className="ed-wrap">
+        <div className="ed-stack">
+          <div className="ed-dossier-grid">
+            <div className="ed-col-7">
+              <TrackOverview track={track} />
+            </div>
+            <div className="ed-col-5">
+              <TrackTimeline nodes={track.keyNodes} />
+            </div>
+            <div className="ed-col-12">
+              <TrackFit track={track} />
+            </div>
+            <div className="ed-col-7">
+              <TrackResources resources={resources} />
+            </div>
+            <div className="ed-col-5">
+              <TrackRelatedTimeline nodes={related} />
+            </div>
+          </div>
+          <DataNote detail="赛道档案来自 src/data/tracks/ 与 src/data/timeline/，资源类型与费用合并自 src/data/resources/。" />
         </div>
       </div>
-
-      <DataNote
-        detail={'赛道内容来自 src/data/tracks/' + track.id + '.json；带「已在资源库」标记的条目同时收录于 src/data/resources/index.json。'}
-      />
     </>
   );
 }

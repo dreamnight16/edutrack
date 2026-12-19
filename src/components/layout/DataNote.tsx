@@ -1,18 +1,17 @@
-import { STATIC_DATA_NOTE } from "@/lib/site";
+import { STATIC_DATA_NOTE } from '@/lib/site';
+import { Icon } from '@/components/shared/Icon';
 
-interface DataNoteProps {
-  /** One extra sentence about what this page reads, if it differs from the site default. */
-  detail?: string;
-}
-
-export function DataNote({ detail }: DataNoteProps) {
+export function DataNote({ detail }: { detail: string }) {
   return (
-    <aside className="d3-aside-note ed-note" aria-label="数据说明">
-      <p className="d3-kicker">DATA NOTE · 数据来源</p>
-      <p className="d3-small">
-        {STATIC_DATA_NOTE}
-        {detail ? " " + detail : ""}
-      </p>
+    <aside className="dndl-note ed-note" aria-label="数据说明">
+      <Icon name="info" className="ed-icon--md" />
+      <div className="dndl-note__body">
+        <span className="ed-note__title">数据来源</span>
+        <p>
+          {STATIC_DATA_NOTE}
+          {detail}
+        </p>
+      </div>
     </aside>
   );
 }

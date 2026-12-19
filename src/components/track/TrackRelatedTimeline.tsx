@@ -1,38 +1,38 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import type { GlobalTimelineNode } from '@/types';
+import { Icon } from '@/components/shared/Icon';
 import { byGradeThenMonth, gradeLabel } from '@/lib/theme';
+import type { GlobalTimelineNode } from '@/types';
 
-interface TrackRelatedTimelineProps {
-  nodes: GlobalTimelineNode[];
-}
-
-export function TrackRelatedTimeline({ nodes }: TrackRelatedTimelineProps) {
+export function TrackRelatedTimeline({ nodes }: { nodes: GlobalTimelineNode[] }) {
   if (nodes.length === 0) return null;
-  const sorted = [...nodes].sort(byGradeThenMonth);
+  const ordered = [...nodes].sort(byGradeThenMonth);
 
   return (
-    <section className="ed-sec" aria-labelledby="track-related">
-      <div className="ed-sec__head">
-        <p className="d3-kicker">05 / SHARED · 共享时间线</p>
-        <h2 id="track-related">三年里的 {sorted.length} 个交叉点</h2>
+    <section className="dndl-panel" aria-labelledby="track-related-title">
+      <div className="dndl-panel__head">
+        <h2 id="track-related-title" className="dndl-panel__title">
+          三年里的 {ordered.length} 个交叉点
+        </h2>
       </div>
-
-      <ol className="ed-related">
-        {sorted.map((node) => (
-          <li key={node.grade + '-' + node.month + '-' + node.event}>
-            <p className="ed-related__when">
-              {gradeLabel(node.grade)} · {node.month} 月
-            </p>
-            <p className="ed-related__event">{node.event}</p>
-            <p className="ed-related__action">{node.action}</p>
-          </li>
-        ))}
-      </ol>
-
-      <Link href="/timeline" className="ed-link">
-        在完整时间线上看这三年的排布 <ArrowUpRight size={14} aria-hidden="true" />
-      </Link>
+      <div className="dndl-panel__body">
+        <ol className="ed-related">
+          {ordered.map((node) => (
+            <li key={`${node.grade}-${node.month}-${node.event}`}>
+              <p className="ed-related__when">
+                {gradeLabel(node.grade)} · {node.month} 月
+              </p>
+              <p className="ed-related__event">{node.event}</p>
+              <p className="ed-related__action">{node.action}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="dndl-panel__foot">
+        <Link href="/timeline" className="dndl-link ed-panel-link">
+          在完整时间线上看这三年的排布
+          <Icon name="arrow-right" />
+        </Link>
+      </div>
     </section>
   );
 }
